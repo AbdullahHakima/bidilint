@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.9** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.10** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -71,6 +71,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.7 | `--format sarif` emits SARIF 2.1.0 with rule metadata, regions, and related base locations |
 | 0.7.8 | `MarkupMismatch` compares HTML/XML tag sequences with the base; `HtmlUnbalanced` reports unclosed and mismatched tags; void tags such as `br` and `img` match with or without a slash |
 | 0.7.9 | `UntranslatedValue` warns when a translated string is identical to the base and contains letters; placeholder-only values are ignored; `allow` lists values that may stay in the source language |
+| 0.7.10 | `WhitespaceDrift` warns when leading or trailing whitespace, newline count, or repeated spaces differ from the base; empty values stay on `EmptyValue` |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -477,8 +478,8 @@ RTL ordering.
       (0.7.8). Attribute text stays in the placeholder comparison. Compare
       structure, not translated text.
 - [x] Untranslated values identical to the base, with an allowlist (0.7.9).
-- [ ] Leading/trailing whitespace, double spaces, newline drift, and empty
-      after trimming (0.7.x).
+- [x] Leading/trailing whitespace, repeated spaces, and newline drift (0.7.10).
+      Empty-after-trim stays on `EmptyValue`.
 - [ ] Glossary/brand-term checks (opt-in): required spelling, casing, and
       isolation policy (0.7.x).
 - [x] Format-aware tests with escaped braces, nested ICU, `#`, apostrophes,
@@ -644,7 +645,7 @@ until 1.0.
 | `ExtraKey` | warning | shipped | Dead or unowned translation key |
 | `EmptyValue` | warning | shipped | Empty/whitespace-only value |
 | `UntranslatedValue` | warning | 0.7.9 | Translation identical to the base, allowlist-aware |
-| `WhitespaceDrift` | warning | 0.7 | Leading/trailing/double spaces or newline mismatch |
+| `WhitespaceDrift` | warning | 0.7.10 | Leading/trailing/repeated spaces or newline mismatch |
 | `KeyConvention` | info | 1.1 | Optional naming/namespace policy |
 
 ### Placeholder, plural, and markup

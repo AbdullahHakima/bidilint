@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.10] - 2026-12-03
+
+### Added
+
+- `WhitespaceDrift` warns when a translation's leading whitespace, trailing
+  whitespace, newline count, or a run of repeated spaces differs from the
+  base. A translation with the same whitespace shape is quiet. Empty or
+  whitespace-only values stay on `EmptyValue`.
+- One finding lists every difference for that value.
+- Added regressions for a leading space, a trailing newline, repeated spaces,
+  a matching shape, an empty value, and turning the rule off.
+
+### Changed
+
+- No bidi or security rule behavior changed.
+
+### Tests
+
+- Full suite: **537 tests pass**.
+
 ## [0.7.9] - 2026-12-03
 
 ### Added
