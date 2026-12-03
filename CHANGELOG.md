@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.12] - 2026-12-03
+
+### Added
+
+- SARIF results for baselined findings carry an external suppression whose
+  justification says the finding was accepted in the baseline. Ignored
+  findings use the ignore reason.
+- A diagnostic that carries a fix is emitted as a SARIF `fixes` replacement:
+  the deleted region is the edit span and `insertedContent.text` is the
+  replacement.
+- Added a baseline round-trip and a constructed fix regression.
+
+### Changed
+
+- Visible findings are unchanged. No rule behavior changed.
+
+### Tests
+
+- Full suite: **544 tests pass**.
+
 ## [0.7.11] - 2026-12-03
 
 ### Added
