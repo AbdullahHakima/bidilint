@@ -104,30 +104,79 @@ public static class Cli
                     "error: baseline was not updated because the input paths or base culture are invalid.");
             }
 
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
             SuppressionProcessor.Apply(
                 result,
                 config,
                 cwd,
                 activeBaselinePath,
                 shouldUpdateBaseline,
-                DateOnly.FromDateTime(DateTime.UtcNow));
+                today);
+
+            var preview = (options.Check || options.Diff) && !options.Fix;
+            var wouldFix = false;
+            if (options.Fix || options.Diff || options.Check)
+            {
+                var plan = FixPlan.Create(result);
+                wouldFix = plan.EditCount > 0;
+                if (options.Diff)
+                {
+                    var diff = plan.RenderDiff(cwd);
+                    if (options.Fix)
+                        stderr.Write(diff);
+                    else
+                        stdout.Write(diff);
+                }
+
+                if (options.Fix && wouldFix)
+                {
+                    var writeErrors = plan.Write();
+                    if (writeErrors.Count > 0)
+                    {
+                        PrintErrors(stderr, writeErrors);
+                        return ExitCodes.Usage;
+                    }
+
+                    stderr.WriteLine(
+                        $"Fixed {plan.EditCount.ToString(CultureInfo.InvariantCulture)} edit(s) in {plan.FileCount.ToString(CultureInfo.InvariantCulture)} file(s).");
+                    load = LocaleLoader.Load(options.Paths, baseCulture, cwd, config);
+                    result = Linter.Lint(load, baseCulture, config);
+                    SuppressionProcessor.Apply(
+                        result,
+                        config,
+                        cwd,
+                        activeBaselinePath,
+                        shouldUpdateBaseline,
+                        today);
+                }
+                else if (preview && wouldFix)
+                {
+                    stderr.WriteLine(
+                        $"{(options.Check ? "check" : "diff")}: {plan.EditCount.ToString(CultureInfo.InvariantCulture)} edit(s) in {plan.FileCount.ToString(CultureInfo.InvariantCulture)} file(s) would change.");
+                }
+            }
+
             result.ElapsedMilliseconds = stopwatch.ElapsedMilliseconds;
 
-            if (format == OutputFormat.Json)
-                stdout.WriteLine(Reporter.RenderJson(result));
-            else if (format == OutputFormat.GitHub)
-                GitHubAnnotations.Write(result, stdout, quiet);
-            else if (format == OutputFormat.Sarif)
-                stdout.WriteLine(SarifReporter.Render(result));
-            else if (format == OutputFormat.JUnit)
-                JUnitReporter.Write(result, stdout, quiet);
-            else if (format == OutputFormat.MsBuild)
-                MsBuildReporter.Write(result, stdout, quiet);
-            else
-                Reporter.Print(result, stdout, new ReporterOptions(quiet, useColor));
+            if (!(options.Diff && !options.Fix))
+            {
+                if (format == OutputFormat.Json)
+                    stdout.WriteLine(Reporter.RenderJson(result));
+                else if (format == OutputFormat.GitHub)
+                    GitHubAnnotations.Write(result, stdout, quiet);
+                else if (format == OutputFormat.Sarif)
+                    stdout.WriteLine(SarifReporter.Render(result));
+                else if (format == OutputFormat.JUnit)
+                    JUnitReporter.Write(result, stdout, quiet);
+                else if (format == OutputFormat.MsBuild)
+                    MsBuildReporter.Write(result, stdout, quiet);
+                else
+                    Reporter.Print(result, stdout, new ReporterOptions(quiet, useColor));
+            }
 
             if (load.HasInputErrors) return ExitCodes.Input;
             if (!HasCulture(load, baseCulture)) return ExitCodes.NoInput;
+            if (preview && wouldFix) return ExitCodes.Findings;
             if (result.BaselineUpdated)
             {
                 // The baseline intentionally keeps eligible findings out of CI.
@@ -314,6 +363,9 @@ public static class Cli
         writer.WriteLine("  --baseline <file>   Apply a baseline of accepted findings.");
         writer.WriteLine("  --update-baseline   Rewrite the baseline from current findings.");
         writer.WriteLine("  --no-baseline       Ignore a configured baseline.");
+        writer.WriteLine("  --fix               Wrap plain-text unisolated Latin runs in LRI..PDI and re-lint.");
+        writer.WriteLine("  --diff              Print a unified diff of those edits without writing.");
+        writer.WriteLine("  --check             Exit with code 4 when a safe fix would change a file.");
         writer.WriteLine("  --debug             Print config details and full exceptions.");
         writer.WriteLine("  --help              Show this help.");
         writer.WriteLine("  --version           Show the version.");

@@ -34,7 +34,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`StaleSuppression`](#stalesuppression) | warning | configuration | no | 0.5.0 | no |
 | [`Tatweel`](#tatweel) | warning | unicode | no | 0.6.0 | yes |
 | [`UnbalancedIsolates`](#unbalancedisolates) | error | bidi | no | 0.1.0 | yes |
-| [`UnisolatedLatin`](#unisolatedlatin) | warning | bidi | no | 0.1.0 | yes |
+| [`UnisolatedLatin`](#unisolatedlatin) | warning | bidi | yes | 0.1.0 | yes |
 | [`UnreadablePath`](#unreadablepath) | error | discovery | no | 0.3.0 | no |
 | [`UnsupportedFile`](#unsupportedfile) | error | discovery | no | 0.3.0 | no |
 | [`UntranslatedValue`](#untranslatedvalue) | warning | structure | no | 0.7.9 | yes |
@@ -284,7 +284,7 @@ Suppress with an `ignore` entry, or change the severity under `rules.UnbalancedI
 
 **Unisolated Latin run** · warning · bidi · since 0.1.0
 
-A Latin brand, command, URL, code term, or other left-to-right run is not isolated inside RTL text, uses the wrong isolate direction, or crosses an isolate boundary.
+A Latin brand, command, URL, code term, or other left-to-right run is not isolated inside RTL text, uses the wrong isolate direction, or crosses an isolate boundary. --fix wraps a plain-text run in LRI..PDI when the source span is inside the value and the run is outside markup, placeholders, and existing isolates.
 
 Suppress with an `ignore` entry, or change the severity under `rules.UnisolatedLatin`.
 
