@@ -395,6 +395,14 @@ public static class Linter
     {
         foreach (var entry in set.Entries.Values.OrderBy(e => e.Key, StringComparer.Ordinal))
         {
+            if (PluralCategoryAnalyzer.FindForm(entry) is { } formMessage)
+            {
+                result.Diagnostics.Add(PluralMismatch(
+                    entry,
+                    formMessage,
+                    entry.KeySpan ?? entry.Span));
+            }
+
             if (string.IsNullOrWhiteSpace(entry.Value))
             {
                 result.Diagnostics.Add(new Diagnostic(
@@ -425,6 +433,14 @@ public static class Linter
                         MapSpan(entry, issue.Start, issue.Length),
                         set.Culture,
                         entry.Key));
+                }
+
+                foreach (var finding in PluralCategoryAnalyzer.FindIcu(set.Culture, placeholderMessage))
+                {
+                    result.Diagnostics.Add(PluralMismatch(
+                        entry,
+                        finding.Message,
+                        MapSpan(entry, finding.Start, finding.Length)));
                 }
             }
 
@@ -473,6 +489,16 @@ public static class Linter
             }
         }
     }
+
+    private static Diagnostic PluralMismatch(LocaleEntry entry, string message, SourceSpan? span) =>
+        new(
+            DiagnosticCodes.PluralMismatch,
+            DiagnosticSeverity.Error,
+            message,
+            entry.Document.FilePath,
+            span,
+            entry.Document.Culture,
+            entry.Key);
 
     private static SourceSpan? MapSpan(LocaleEntry entry, ValueFinding finding) =>
         MapSpan(entry, finding.Start, finding.Length);

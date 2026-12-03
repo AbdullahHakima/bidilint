@@ -78,7 +78,7 @@ public class CultureTagTests
     [InlineData("en", false)]
     [InlineData("ru", false)]
     [InlineData("ar", false)]
-    [InlineData("vi", false)]
+    [InlineData("vi", true)]
     public void UsesSinglePluralForm_RecognizesOneFormLanguages(string value, bool expected)
     {
         Assert.Equal(expected, CultureTag.UsesSinglePluralForm(value));

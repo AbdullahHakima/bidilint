@@ -42,7 +42,8 @@ internal sealed record PlaceholderBranch(
     string Selector,
     int Start,
     int Length,
-    IReadOnlyList<PlaceholderToken> Tokens);
+    IReadOnlyList<PlaceholderToken> Tokens,
+    int SelectorStart);
 
 internal sealed record PlaceholderIssue(string Message, int Start, int Length);
 

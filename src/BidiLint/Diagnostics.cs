@@ -66,6 +66,7 @@ public static class DiagnosticCodes
     public const string PlaceholderMismatch = nameof(PlaceholderMismatch);
     public const string PlaceholderSyntax = nameof(PlaceholderSyntax);
     public const string PlaceholderType = nameof(PlaceholderType);
+    public const string PluralMismatch = nameof(PluralMismatch);
     public const string UnisolatedLatin = nameof(UnisolatedLatin);
     public const string MixedNumerals = nameof(MixedNumerals);
     public const string PresentationForm = nameof(PresentationForm);
