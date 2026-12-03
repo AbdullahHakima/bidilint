@@ -8,6 +8,7 @@ internal enum OutputFormat
     Sarif,
     JUnit,
     MsBuild,
+    Lsp,
 }
 
 internal sealed record CliOptions(
@@ -433,9 +434,12 @@ internal static class CommandLineParser
             case "msbuild":
                 format = OutputFormat.MsBuild;
                 return true;
+            case "lsp":
+                format = OutputFormat.Lsp;
+                return true;
             default:
                 format = OutputFormat.Text;
-                errors.Add($"Unknown format: {value} (expected text, json, github, sarif, junit, or msbuild).");
+                errors.Add($"Unknown format: {value} (expected text, json, github, sarif, junit, msbuild, or lsp).");
                 return false;
         }
     }

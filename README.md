@@ -35,7 +35,7 @@ skipped.
 | Option | Meaning |
 | --- | --- |
 | `--base <culture>` | Source culture compared against; defaults to `en` or `baseCulture` from config. |
-| `--format text\|json\|github\|sarif\|junit\|msbuild` | Report format. `github` prints Actions annotations, `sarif` prints SARIF 2.1.0, `junit` prints JUnit XML, and `msbuild` prints `file(line,col): warning CODE: message`. |
+| `--format text\|json\|github\|sarif\|junit\|msbuild\|lsp` | Report format. `github` prints Actions annotations, `sarif` prints SARIF 2.1.0, `junit` prints JUnit XML, `msbuild` prints `file(line,col): warning CODE: message`, and `lsp` prints one `textDocument/publishDiagnostics` JSON-RPC notification per file. |
 | `--fail-on error\|warning\|none` | Findings threshold for exit code `4`; defaults to `error`. |
 | `--strict` | Alias for `--fail-on warning`. |
 | `--max-warnings <n>` | Fail when the warning count is greater than `n`. |
@@ -465,7 +465,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.26: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.27: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -642,6 +642,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.24 | `ArabicPunctuation` flags an ASCII comma, question mark, or semicolon next to Arabic letters. |
 | 0.7.25 | `StrayDiacritic` flags a haraka that does not follow an Arabic letter. Tatweel stays on `Tatweel`. |
 | 0.7.26 | `--watch` re-lints when a file under the path changes. |
+| 0.7.27 | `--format lsp` prints `textDocument/publishDiagnostics` notifications an editor can publish. |
 
 ## Roadmap
 
