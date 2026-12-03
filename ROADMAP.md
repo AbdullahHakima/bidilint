@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.14** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.15** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -76,6 +76,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.12 | SARIF results include external suppressions for baselines and ignores, and replacements when a diagnostic carries a fix |
 | 0.7.13 | `--format junit` emits JUnit XML and `--format msbuild` emits `file(line,col): warning CODE: message` |
 | 0.7.14 | XLIFF 1.2 and 2.0 (`.xlf`, `.xliff`); source and target languages in one file are compared; a missing `<target>` is `MissingKey` |
+| 0.7.15 | Composite GitHub Action and a pre-commit hook. The action packs this repo or installs the published tool, then runs with GitHub annotations |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -527,7 +528,8 @@ independently configurable. Flattened plural-group parity was completed in
 - [ ] Color only on a TTY; honor `NO_COLOR` and `--no-color`; never rely on
       color to convey severity.
 - [ ] Broken-pipe handling so `bidilint ... | head` exits cleanly.
-- [ ] CI recipes: GitHub Actions, GitLab CI, Azure Pipelines, pre-commit.
+- [x] GitHub Action and pre-commit hook (0.7.15). GitLab CI and Azure
+      Pipelines recipes remain.
 - [ ] Add a sample SARIF upload workflow to the repository and validate it in
       CI.
 

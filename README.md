@@ -448,7 +448,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.14: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.15: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -592,6 +592,31 @@ characters for display. `range` remains the source span.
 The detailed plan from the current 0.7 foundation to a production-ready 1.0 -
 per-path dialects, ordinal plural categories, SARIF, safe auto-fix, and release
 gates - lives in [ROADMAP.md](ROADMAP.md).
+
+## CI
+
+This repository publishes a composite action at
+[`.github/actions/bidilint`](.github/actions/bidilint/action.yml). In the
+BidiLint source tree it packs the local project. Anywhere else it installs the
+published `BidiLint` tool. Findings are GitHub annotations.
+
+```yaml
+- uses: AbdullahHakima/bidilint/.github/actions/bidilint@main
+  with:
+    path: src/locales
+    fail-on: error
+```
+
+A pre-commit hook is in [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml).
+Install the `bidilint` tool on `PATH`, then add:
+
+```yaml
+repos:
+  - repo: https://github.com/AbdullahHakima/bidilint
+    rev: main
+    hooks:
+      - id: bidilint
+```
 
 ## Development
 

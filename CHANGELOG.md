@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.15] - 2026-12-03
+
+### Added
+
+- A composite GitHub Action at `.github/actions/bidilint`. In this repository
+  it packs the local project. In any other checkout it installs the published
+  `BidiLint` tool. It runs `bidilint --format github`.
+- A pre-commit hook in `.pre-commit-hooks.yaml`. The `bidilint` executable
+  must already be on `PATH`.
+- Added a test that both recipes name the tool and the GitHub annotation format.
+
+### Changed
+
+- No lint rule behavior changed.
+
+### Tests
+
+- Full suite: **555 tests pass**.
+
 ## [0.7.14] - 2026-12-03
 
 ### Added
