@@ -65,6 +65,7 @@ public static class DiagnosticCodes
     public const string EmptyValue = nameof(EmptyValue);
     public const string UntranslatedValue = nameof(UntranslatedValue);
     public const string WhitespaceDrift = nameof(WhitespaceDrift);
+    public const string GlossaryMismatch = nameof(GlossaryMismatch);
     public const string PlaceholderMismatch = nameof(PlaceholderMismatch);
     public const string PlaceholderSyntax = nameof(PlaceholderSyntax);
     public const string PlaceholderType = nameof(PlaceholderType);

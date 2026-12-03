@@ -76,6 +76,8 @@ internal sealed record AllowedLatinTerm(
             CaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
 }
 
+internal sealed record GlossaryTerm(string Term, bool CaseSensitive);
+
 internal sealed record PlaceholderDialectOverride(GlobPattern Pattern, PlaceholderDialect Dialect);
 
 internal sealed record OutputConfig(
@@ -103,6 +105,7 @@ internal sealed class LintConfig
     public IReadOnlyList<IgnoreRule> Ignore { get; init; } = Array.Empty<IgnoreRule>();
     public IReadOnlyList<AllowedLatinTerm> AllowLatin { get; init; } =
         Array.Empty<AllowedLatinTerm>();
+    public IReadOnlyList<GlossaryTerm> Glossary { get; init; } = Array.Empty<GlossaryTerm>();
     public IReadOnlySet<string> RtlCultures { get; init; } =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public IReadOnlySet<string> IsolationWrappers { get; init; } =

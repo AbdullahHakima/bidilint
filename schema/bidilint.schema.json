@@ -70,6 +70,7 @@
         "EmptyValue": { "$ref": "#/$defs/ruleSetting" },
         "UntranslatedValue": { "$ref": "#/$defs/termRuleSetting" },
         "WhitespaceDrift": { "$ref": "#/$defs/ruleSetting" },
+        "GlossaryMismatch": { "$ref": "#/$defs/ruleSetting" },
         "PlaceholderMismatch": { "$ref": "#/$defs/ruleSetting" },
         "PlaceholderSyntax": { "$ref": "#/$defs/ruleSetting" },
         "PlaceholderType": { "$ref": "#/$defs/ruleSetting" },
@@ -91,6 +92,16 @@
       "type": "array",
       "description": "Audited suppressions. Every entry requires a reason and at least one selector. BidiOverride and InvisibleControl additionally require an explicit rule selector; path-, culture-, or key-only entries never suppress security findings.",
       "items": { "$ref": "#/$defs/ignore" }
+    },
+    "glossary": {
+      "type": "array",
+      "description": "Opt-in terms that must keep their spelling when the base value contains them. A string is an exact term. An empty list checks nothing.",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          { "$ref": "#/$defs/glossaryTerm" }
+        ]
+      }
     },
     "allowLatin": {
       "type": "array",
@@ -229,6 +240,7 @@
             "EmptyValue",
             "UntranslatedValue",
             "WhitespaceDrift",
+            "GlossaryMismatch",
             "PlaceholderMismatch",
             "PluralMismatch",
             "MarkupMismatch",
@@ -271,6 +283,15 @@
           "format": "date",
           "description": "Optional YYYY-MM-DD date. Expired entries stop suppressing and are reported."
         }
+      }
+    },
+    "glossaryTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["term"],
+      "properties": {
+        "term": { "type": "string", "minLength": 1 },
+        "match": { "enum": ["exact", "case-insensitive"] }
       }
     },
     "allowLatinTerm": {

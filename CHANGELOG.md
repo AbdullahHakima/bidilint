@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.7.11] - 2026-12-03
+
+### Added
+
+- `glossary` is an opt-in list of terms. A string is an exact term. An object
+  `{ "term", "match" }` can set `match` to `exact` or `case-insensitive`.
+- `GlossaryMismatch` warns when the base value contains a glossary term and
+  the translation does not contain that spelling. A term that is absent from
+  the base is not required. An empty glossary reports nothing.
+- Isolation of Latin terms stays on `UnisolatedLatin`.
+- Added regressions for no glossary, a dropped exact term, a matching
+  spelling, a case-insensitive term, and a term the base does not use.
+
+### Changed
+
+- No bidi or security rule behavior changed when `glossary` is empty.
+
+### Tests
+
+- Full suite: **542 tests pass**.
+
 ## [0.7.10] - 2026-12-03
 
 ### Added

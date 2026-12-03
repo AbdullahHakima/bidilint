@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.10** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.11** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -72,6 +72,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.8 | `MarkupMismatch` compares HTML/XML tag sequences with the base; `HtmlUnbalanced` reports unclosed and mismatched tags; void tags such as `br` and `img` match with or without a slash |
 | 0.7.9 | `UntranslatedValue` warns when a translated string is identical to the base and contains letters; placeholder-only values are ignored; `allow` lists values that may stay in the source language |
 | 0.7.10 | `WhitespaceDrift` warns when leading or trailing whitespace, newline count, or repeated spaces differ from the base; empty values stay on `EmptyValue` |
+| 0.7.11 | Opt-in `glossary` terms; `GlossaryMismatch` when a base value's term is missing or spelled differently in the translation |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -480,8 +481,8 @@ RTL ordering.
 - [x] Untranslated values identical to the base, with an allowlist (0.7.9).
 - [x] Leading/trailing whitespace, repeated spaces, and newline drift (0.7.10).
       Empty-after-trim stays on `EmptyValue`.
-- [ ] Glossary/brand-term checks (opt-in): required spelling, casing, and
-      isolation policy (0.7.x).
+- [x] Glossary/brand-term checks (opt-in): required spelling and casing (0.7.11).
+      Isolation stays on `UnisolatedLatin`.
 - [x] Format-aware tests with escaped braces, nested ICU, `#`, apostrophes,
       plural categories, and printf positional arguments.
 
@@ -502,7 +503,7 @@ independently configurable. Flattened plural-group parity was completed in
 - [x] Per-path placeholder dialect overrides (0.7.4).
 - [x] Validate CLDR cardinal plural categories for the target culture (0.7.3) and ordinal `selectordinal` categories (0.7.5). Gettext numeric indexes remain later work.
 - [x] Markup parity (0.7.8). Attribute placeholders stay in the placeholder comparison.
-- [x] Untranslated values (0.7.9). Whitespace drift and glossary checks remain.
+- [x] Untranslated values (0.7.9), whitespace drift (0.7.10), and glossary checks (0.7.11).
 
 ### 0.8.0 — Actionable output and CI integrations
 
@@ -658,7 +659,7 @@ until 1.0.
 | `PluralMismatch` | error | 0.7.3 | Named cardinal categories the culture does not use. Missing `other` stays `MissingKey` or `PlaceholderSyntax`. Ordinals are not checked. |
 | `MarkupMismatch` | error | 0.7.8 | Tag-name sequence differs from the base |
 | `HtmlUnbalanced` | error | 0.7.8 | Unclosed or mismatched tags in a value |
-| `GlossaryMismatch` | warning | 0.7 | Brand/term spelling or casing policy |
+| `GlossaryMismatch` | warning | 0.7.11 | Opt-in brand/term spelling or casing |
 
 ### Bidi, numerals, and Unicode
 

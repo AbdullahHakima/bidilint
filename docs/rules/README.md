@@ -11,6 +11,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`DuplicateKey`](#duplicatekey) | error | format | no | 0.3.0 | no |
 | [`EmptyValue`](#emptyvalue) | warning | structure | no | 0.1.0 | yes |
 | [`ExtraKey`](#extrakey) | warning | structure | no | 0.1.0 | yes |
+| [`GlossaryMismatch`](#glossarymismatch) | warning | glossary | no | 0.7.11 | yes |
 | [`HtmlUnbalanced`](#htmlunbalanced) | error | markup | no | 0.7.8 | yes |
 | [`InvisibleControl`](#invisiblecontrol) | error | security | no | 0.6.0 | no |
 | [`IsolateDepth`](#isolatedepth) | warning | bidi | no | 0.6.0 | yes |
@@ -94,6 +95,14 @@ Suppress with an `ignore` entry, or change the severity under `rules.EmptyValue`
 A key exists only in the translated resource set. It may be dead text left behind by a redesign.
 
 Suppress with an `ignore` entry, or change the severity under `rules.ExtraKey`.
+
+## GlossaryMismatch
+
+**Glossary mismatch** · warning · glossary · since 0.7.11
+
+A glossary term that appears in the base value is missing or spelled differently in the translation. The check is opt-in: an empty glossary reports nothing. Isolation of Latin terms stays on UnisolatedLatin.
+
+Suppress with an `ignore` entry, or change the severity under `rules.GlossaryMismatch`.
 
 ## HtmlUnbalanced
 
