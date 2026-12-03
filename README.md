@@ -35,7 +35,7 @@ skipped.
 | Option | Meaning |
 | --- | --- |
 | `--base <culture>` | Source culture compared against; defaults to `en` or `baseCulture` from config. |
-| `--format text\|json` | Report format; defaults to `text` or `output.format` from config. |
+| `--format text\|json\|github` | Report format; defaults to `text` or `output.format` from config. `github` prints GitHub Actions annotations. |
 | `--fail-on error\|warning\|none` | Findings threshold for exit code `4`; defaults to `error`. |
 | `--strict` | Alias for `--fail-on warning`. |
 | `--max-warnings <n>` | Fail when the warning count is greater than `n`. |
@@ -436,12 +436,17 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.5: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.6: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
 
 ## JSON output
+
+`--format github` (or `output.format: "github"`) prints GitHub Actions
+workflow commands (`::error`, `::warning`, `::notice`) with `file`, `line`,
+`col`, and `title`. Commas, colons, percents, and newlines in the command are
+escaped. `--quiet` omits warning and notice annotations.
 
 `--format json` (or `output.format: "json"`) emits a stable machine-readable
 report. Alongside `files` and `findings`, the report includes `configPath`,

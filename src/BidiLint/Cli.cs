@@ -115,6 +115,8 @@ public static class Cli
 
             if (format == OutputFormat.Json)
                 stdout.WriteLine(Reporter.RenderJson(result));
+            else if (format == OutputFormat.GitHub)
+                GitHubAnnotations.Write(result, stdout, quiet);
             else
                 Reporter.Print(result, stdout, new ReporterOptions(quiet, useColor));
 
@@ -266,8 +268,12 @@ public static class Cli
     private static string DisplayPath(string workingDirectory, string path) =>
         Path.GetRelativePath(workingDirectory, path).Replace('\\', '/');
 
-    private static string FormatName(OutputFormat format) =>
-        format == OutputFormat.Json ? "json" : "text";
+    private static string FormatName(OutputFormat format) => format switch
+    {
+        OutputFormat.Json => "json",
+        OutputFormat.GitHub => "github",
+        _ => "text",
+    };
 
     private static string FailOnName(FailOn failOn) => failOn switch
     {
@@ -285,7 +291,8 @@ public static class Cli
         writer.WriteLine();
         writer.WriteLine("  <path>              Folder or file to lint. May be repeated.");
         writer.WriteLine("  --base <culture>    Base culture other cultures are compared against (default: en).");
-        writer.WriteLine("  --format text|json  Output format. Defaults to text.");
+        writer.WriteLine("  --format text|json|github");
+        writer.WriteLine("                      Output format. Defaults to text. github emits Actions annotations.");
         writer.WriteLine("  --fail-on <level>   error (default), warning, or none.");
         writer.WriteLine("  --strict            Alias for --fail-on warning.");
         writer.WriteLine("  --max-warnings <n>  Fail when the warning count exceeds n.");
