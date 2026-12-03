@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.16] - 2026-12-03
+
+### Added
+
+- Apple String Catalogs (`.xcstrings`) are locale files. Each `localizations`
+  entry is a culture in one resource set, so a catalog is compared without a
+  second path.
+- `stringUnit.value` is the string. Plural `variations` become `key[one]`,
+  `key[other]`, and the other category names, and they use the existing
+  plural-group comparison. An extra Arabic category is not `ExtraKey`.
+- Added regressions for a dropped `{0}`, plural variations, a source-only
+  key, and a malformed catalog.
+
+### Changed
+
+- gettext `.po`, Android `strings.xml`, and Apple `.strings` were already
+  supported. YAML locale files are still not.
+
+### Tests
+
+- Full suite: **559 tests pass**.
+
 ## [0.7.15] - 2026-12-03
 
 ### Added

@@ -9,6 +9,7 @@ public enum LocaleFormat
     AppleStrings,
     Po,
     Xliff,
+    Xcstrings,
 }
 
 // One parsed file. Entries keep their source span so diagnostics can point at

@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.15** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.16** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -77,6 +77,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.13 | `--format junit` emits JUnit XML and `--format msbuild` emits `file(line,col): warning CODE: message` |
 | 0.7.14 | XLIFF 1.2 and 2.0 (`.xlf`, `.xliff`); source and target languages in one file are compared; a missing `<target>` is `MissingKey` |
 | 0.7.15 | Composite GitHub Action and a pre-commit hook. The action packs this repo or installs the published tool, then runs with GitHub annotations |
+| 0.7.16 | Apple String Catalogs (`.xcstrings`); localizations in one file are compared; plural variations are paired like other plural groups |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
