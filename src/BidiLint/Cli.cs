@@ -72,7 +72,9 @@ public static class Cli
             if (updateBaseline && baselinePath is null)
                 baselinePath = Path.Combine(cwd, "bidilint-baseline.json");
 
-            var useColor = ShouldUseColor(
+            var reportPath = options.OutputPath;
+            var writingReportToFile = reportPath is not null && reportPath != "-";
+            var useColor = !writingReportToFile && ShouldUseColor(
                 stdout,
                 options.Color,
                 config.Output.Color,
@@ -115,6 +117,7 @@ public static class Cli
 
             var preview = (options.Check || options.Diff) && !options.Fix;
             var wouldFix = false;
+            string? diffText = null;
             if (options.Fix || options.Diff || options.Check)
             {
                 var plan = FixPlan.Create(result);
@@ -125,7 +128,7 @@ public static class Cli
                     if (options.Fix)
                         stderr.Write(diff);
                     else
-                        stdout.Write(diff);
+                        diffText = diff;
                 }
 
                 if (options.Fix && wouldFix)
@@ -158,21 +161,27 @@ public static class Cli
 
             result.ElapsedMilliseconds = stopwatch.ElapsedMilliseconds;
 
-            if (!(options.Diff && !options.Fix))
+            ReportOutput.Write(stdout, reportPath, cwd, writer =>
             {
+                if (options.Diff && !options.Fix)
+                {
+                    writer.Write(diffText);
+                    return;
+                }
+
                 if (format == OutputFormat.Json)
-                    stdout.WriteLine(Reporter.RenderJson(result));
+                    writer.WriteLine(Reporter.RenderJson(result));
                 else if (format == OutputFormat.GitHub)
-                    GitHubAnnotations.Write(result, stdout, quiet);
+                    GitHubAnnotations.Write(result, writer, quiet);
                 else if (format == OutputFormat.Sarif)
-                    stdout.WriteLine(SarifReporter.Render(result));
+                    writer.WriteLine(SarifReporter.Render(result));
                 else if (format == OutputFormat.JUnit)
-                    JUnitReporter.Write(result, stdout, quiet);
+                    JUnitReporter.Write(result, writer, quiet);
                 else if (format == OutputFormat.MsBuild)
-                    MsBuildReporter.Write(result, stdout, quiet);
+                    MsBuildReporter.Write(result, writer, quiet);
                 else
-                    Reporter.Print(result, stdout, new ReporterOptions(quiet, useColor));
-            }
+                    Reporter.Print(result, writer, new ReporterOptions(quiet, useColor));
+            });
 
             if (load.HasInputErrors) return ExitCodes.Input;
             if (!HasCulture(load, baseCulture)) return ExitCodes.NoInput;
@@ -366,6 +375,7 @@ public static class Cli
         writer.WriteLine("  --fix               Wrap plain-text unisolated Latin runs in LRI..PDI and re-lint.");
         writer.WriteLine("  --diff              Print a unified diff of those edits without writing.");
         writer.WriteLine("  --check             Exit with code 4 when a safe fix would change a file.");
+        writer.WriteLine("  --output <path>     Write the report to a file. Use - for standard output.");
         writer.WriteLine("  --debug             Print config details and full exceptions.");
         writer.WriteLine("  --help              Show this help.");
         writer.WriteLine("  --version           Show the version.");
