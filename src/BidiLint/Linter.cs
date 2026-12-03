@@ -170,6 +170,27 @@ public static class Linter
                     }));
             }
 
+            var missingTerms = GlossaryRule.MissingTerms(baseEntry.Value, entry.Value, config.Glossary);
+            if (missingTerms.Count > 0)
+            {
+                result.Diagnostics.Add(new Diagnostic(
+                    DiagnosticCodes.GlossaryMismatch,
+                    DiagnosticSeverity.Warning,
+                    $"Glossary term missing from the translation: {string.Join(", ", missingTerms.Select(term => $"\"{term}\""))}.",
+                    entry.Document.FilePath,
+                    entry.Span,
+                    set.Culture,
+                    key,
+                    new[]
+                    {
+                        new RelatedDiagnostic(
+                            "Base value.",
+                            baseEntry.Document.FilePath,
+                            baseEntry.Span,
+                            key),
+                    }));
+            }
+
             if (WhitespaceDriftRule.Find(baseEntry.Value, entry.Value, baseSet.Culture) is { } drift)
             {
                 result.Diagnostics.Add(new Diagnostic(

@@ -35,7 +35,7 @@ internal static class ConfigLoader
     private static readonly HashSet<string> RootKeys = new(StringComparer.Ordinal)
     {
         "$schema", "baseCulture", "include", "exclude", "layouts", "files",
-        "rules", "ignore", "allowLatin", "rtlCultures", "isolationWrappers",
+        "rules", "ignore", "allowLatin", "glossary", "rtlCultures", "isolationWrappers",
         "placeholderDialects", "placeholderDialectOverrides", "numeralPolicy", "isolationStyle", "baseline",
         "failOn", "output",
     };
@@ -50,6 +50,11 @@ internal static class ConfigLoader
     private static readonly HashSet<string> DialectOverrideKeys = new(StringComparer.Ordinal)
     {
         "path", "dialect",
+    };
+
+    private static readonly HashSet<string> GlossaryKeys = new(StringComparer.Ordinal)
+    {
+        "term", "match",
     };
 
     private static readonly HashSet<string> RuleKeys = new(StringComparer.Ordinal)
@@ -273,6 +278,7 @@ internal static class ConfigLoader
         var rules = ReadRules(properties, errors);
         var ignore = ReadIgnore(properties, errors);
         var allowLatin = ReadAllowLatin(properties, errors);
+        var glossary = ReadGlossary(properties, errors);
         var rtlCultures = ReadRtlCultures(properties, errors);
         var isolationWrappers = ReadIsolationWrappers(properties, errors);
         var placeholderDialect = ReadPlaceholderDialect(properties, errors);
@@ -301,6 +307,7 @@ internal static class ConfigLoader
             Rules = rules,
             Ignore = ignore,
             AllowLatin = allowLatin,
+            Glossary = glossary,
             RtlCultures = rtlCultures,
             IsolationWrappers = isolationWrappers,
             PlaceholderDialect = placeholderDialect,
@@ -721,6 +728,64 @@ internal static class ConfigLoader
 
             if (!string.IsNullOrWhiteSpace(term))
                 terms.Add(new AllowedLatinTerm(term, caseSensitive, reason, cultures));
+
+            index++;
+        }
+
+        return terms;
+    }
+
+    private static IReadOnlyList<GlossaryTerm> ReadGlossary(
+        Dictionary<string, JsonElement> properties,
+        List<string> errors)
+    {
+        if (!properties.TryGetValue("glossary", out var element))
+            return Array.Empty<GlossaryTerm>();
+        if (element.ValueKind != JsonValueKind.Array)
+        {
+            errors.Add("glossary must be an array of terms or { term, match } objects.");
+            return Array.Empty<GlossaryTerm>();
+        }
+
+        var terms = new List<GlossaryTerm>();
+        var index = 0;
+        foreach (var item in element.EnumerateArray())
+        {
+            var path = $"glossary[{index}]";
+            if (item.ValueKind == JsonValueKind.String)
+            {
+                var value = item.GetString();
+                if (string.IsNullOrWhiteSpace(value))
+                    errors.Add($"{path} must be a non-empty term.");
+                else
+                    terms.Add(new GlossaryTerm(value, CaseSensitive: true));
+            }
+            else
+            {
+                var itemProperties = ReadProperties(item, path, GlossaryKeys, errors);
+                var term = ReadOptionalString(itemProperties, "term", $"{path}.term", errors);
+                if (!itemProperties.ContainsKey("term"))
+                    errors.Add($"{path}.term is required.");
+                var match = ReadOptionalString(itemProperties, "match", $"{path}.match", errors);
+                var caseSensitive = true;
+                if (match is not null)
+                {
+                    switch (match.ToLowerInvariant())
+                    {
+                        case "exact":
+                            break;
+                        case "case-insensitive":
+                            caseSensitive = false;
+                            break;
+                        default:
+                            errors.Add($"{path}.match must be exact or case-insensitive.");
+                            break;
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(term))
+                    terms.Add(new GlossaryTerm(term, caseSensitive));
+            }
 
             index++;
         }
