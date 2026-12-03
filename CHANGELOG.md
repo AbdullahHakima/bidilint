@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.20] - 2026-12-03
+
+### Added
+
+- `benchmarks/BidiLint.Benchmarks` generates the 100,000-entry fixture in a
+  temporary directory and times discovery, parsing, and linting. `--sets`,
+  `--entries`, and `--budget-ms` change the shape and the time limit.
+- The five-second CI gate in the test suite is unchanged.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **572 tests pass**.
+
 ## [0.7.19] - 2026-12-03
 
 ### Added

@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.19** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.20** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -81,6 +81,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.17 | YAML locale files (`.yml`, `.yaml`) as nested string maps; multiline scalars, lists, anchors, and tabs are explicit errors |
 | 0.7.18 | `--fix`, `--diff`, and `--check` wrap plain-text unisolated Latin runs in LRI..PDI when the source span is exact. Markup, placeholders, existing isolates, and formats without a source map are not edited |
 | 0.7.19 | Locale files are parsed in parallel, at most eight at a time, and merged in path order so diagnostics stay stable. The 100k-entry benchmark remains the CI budget |
+| 0.7.20 | `benchmarks/BidiLint.Benchmarks` times the same 100k-entry shape locally and prints elapsed time and allocated bytes. The CI gate stays the five-second test |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports

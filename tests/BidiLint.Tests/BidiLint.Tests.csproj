@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\BidiLint\BidiLint.csproj" />
+    <ProjectReference Include="..\..\benchmarks\BidiLint.Benchmarks\BidiLint.Benchmarks.csproj" />
   </ItemGroup>
 
   <ItemGroup>

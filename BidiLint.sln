@@ -11,6 +11,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{21B9284F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BidiLint.Tests", "tests\BidiLint.Tests\BidiLint.Tests.csproj", "{5BF4CF7C-2F83-4079-9D16-788CF0932EB5}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{1D91D701-E4B0-47FF-865E-E7DF012D3996}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BidiLint.Benchmarks", "benchmarks\BidiLint.Benchmarks\BidiLint.Benchmarks.csproj", "{D8E9AF28-E410-48FE-B72F-4687407303FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,9 +32,14 @@ Global
 		{5BF4CF7C-2F83-4079-9D16-788CF0932EB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BF4CF7C-2F83-4079-9D16-788CF0932EB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5BF4CF7C-2F83-4079-9D16-788CF0932EB5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8E9AF28-E410-48FE-B72F-4687407303FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8E9AF28-E410-48FE-B72F-4687407303FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8E9AF28-E410-48FE-B72F-4687407303FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8E9AF28-E410-48FE-B72F-4687407303FD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{F71835EC-ABDD-49B2-9CEC-FC0F20325DAB} = {C82E641D-F504-4B45-BE3C-1CA19A5CDCA4}
 		{5BF4CF7C-2F83-4079-9D16-788CF0932EB5} = {21B9284F-89CC-43F4-A982-FFC51154A7DD}
+		{D8E9AF28-E410-48FE-B72F-4687407303FD} = {1D91D701-E4B0-47FF-865E-E7DF012D3996}
 	EndGlobalSection
 EndGlobal
