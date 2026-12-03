@@ -310,10 +310,10 @@ ICU plural and select messages compare argument names, the required `other`
 branch, select branch parity, and nested placeholders. Extra categories such
 as Arabic `zero`/`two`/`few`/`many` are allowed when CLDR assigns them to the
 target culture. `PluralMismatch` reports a cardinal keyword the culture does
-not use. An explicit value such as `=0` is not a category, and `selectordinal`
-is not checked. Branch message text remains visible to bidi and security
-analysis; only ICU syntax, selectors, braces, `#`, and nested placeholders are
-masked.
+not use, and the same rule checks `selectordinal` against CLDR ordinal
+categories. An explicit value such as `=0` is not a category. Branch message
+text remains visible to bidi and security analysis; only ICU syntax, selectors,
+braces, `#`, and nested placeholders are masked.
 
 Flattened plural groups from Nextcloud-style JSON arrays, Android `<plurals>`,
 gettext plural forms, and i18next v4 suffix keys are paired by group. i18next
@@ -341,7 +341,7 @@ Compared against the base culture:
 | `PlaceholderMismatch` | error | Placeholders differ from the base: missing, extra, renamed, or ICU branch structure |
 | `PlaceholderSyntax` | error | A placeholder is malformed or unclosed |
 | `PlaceholderType` | error | A placeholder's format specifier or argument type differs from the base |
-| `PluralMismatch` | error | A cardinal plural category is not one CLDR 47 assigns to this culture |
+| `PluralMismatch` | error | A cardinal or ordinal plural category is not one CLDR 47 assigns to this culture |
 | `ExtraKey` | warning | A key here does not exist in the base file (dead text) |
 | `EmptyValue` | warning | The value is empty or whitespace |
 
@@ -436,7 +436,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.4: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.5: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -517,8 +517,10 @@ characters for display. `range` remains the source span.
   because i18next selects it for a count of 0. Android `quantity="zero"` and
   the ICU keyword `zero` are not. An unknown language does not produce a
   finding for a real keyword such as `few`; a keyword that is not a CLDR
-  category, such as `others`, is still reported. `selectordinal` and gettext
-  `msgstr[n]` indexes are not checked.
+  category, such as `others`, is still reported. `selectordinal` uses the CLDR
+  ordinal table, which is not the cardinal table: English ordinals include
+  `two` and `few`, and Arabic ordinals are only `other`. Gettext `msgstr[n]`
+  indexes are not checked.
 - Branch-specific placeholder drops inside a plural group are not reported
   individually yet. Same-selector swaps and swaps between two variants that
   both add categories remain invisible because those variants are merged or

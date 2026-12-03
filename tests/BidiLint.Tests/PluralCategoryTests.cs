@@ -150,7 +150,7 @@ public class PluralCategoryTests
     }
 
     [Fact]
-    public void IcuSelectOrdinal_IsNotCheckedAsCardinal()
+    public void IcuSelectOrdinal_EnglishOneTwoFewAreLegal()
     {
         using var workspace = new TestWorkspace();
         workspace.Write("en.json", """

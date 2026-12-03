@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.7.5] - 2026-12-03
+
+### Added
+
+- `PluralMismatch` checks ICU `selectordinal` keywords against CLDR 47
+  ordinal categories. Ordinal sets are not the cardinal sets: English
+  ordinals are `one`, `two`, `few`, and `other`, while Arabic ordinals are
+  only `other`.
+- An explicit ordinal value such as `=1` is still not a category. Cardinal
+  checks for ICU `plural`, Android quantities, and i18next suffixes are
+  unchanged.
+- Added regressions for English `many`, Arabic `one`, an explicit `=1`, and
+  a cardinal `few` that stays a cardinal finding.
+
+### Changed
+
+- No bidi or security rule behavior changed. Gettext `msgstr[n]` indexes
+  remain unchecked.
+
+### Tests
+
+- Full suite: **508 tests pass**.
+
 ## [0.7.4] - 2026-12-03
 
 ### Added
