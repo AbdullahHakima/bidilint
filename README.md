@@ -185,6 +185,7 @@ Configurable rules:
 | `Normalization` | warning |
 | `Tatweel` | warning |
 | `ArabicPunctuation` | warning |
+| `StrayDiacritic` | warning |
 | `UnbalancedIsolates` | error |
 | `BidiControl` | error |
 | `IsolateDepth` | warning |
@@ -399,6 +400,7 @@ Inside any visible value, regardless of direction:
 | `Normalization` | warning | A visible text element is not Unicode NFC, or the value mixes composed and decomposed forms |
 | `Tatweel` | warning | Arabic tatweel (U+0640) is present; keep it only for intentional kashida |
 | `ArabicPunctuation` | warning | An ASCII comma, question mark, or semicolon sits next to Arabic letters |
+| `StrayDiacritic` | warning | An Arabic diacritic does not follow an Arabic letter |
 
 Security checks (every visible value, including English and other LTR text):
 
@@ -462,7 +464,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.24: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.25: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -637,6 +639,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.22 | GitLab CI and Azure Pipelines recipes in `docs/ci`. |
 | 0.7.23 | This index, plus the config sample for glossary terms and dialect overrides. |
 | 0.7.24 | `ArabicPunctuation` flags an ASCII comma, question mark, or semicolon next to Arabic letters. |
+| 0.7.25 | `StrayDiacritic` flags a haraka that does not follow an Arabic letter. Tatweel stays on `Tatweel`. |
 
 ## Roadmap
 

@@ -558,7 +558,8 @@ public static class Linter
             var needsBidi = rtlCulture || scan.HasRtlScript || scan.HasBidiControls;
             var needsNormalization = NormalizationAnalyzer.MightContainFindings(entry.Value);
             var needsSecurity = SecurityAnalyzer.MightContainFindings(entry.Value);
-            if (!needsBidi && !needsNormalization && !needsSecurity) continue;
+            var needsDiacritics = StrayDiacriticAnalyzer.MightContain(entry.Value);
+            if (!needsBidi && !needsNormalization && !needsSecurity && !needsDiacritics) continue;
 
             var content = ContentMask.Build(
                 entry.Value,
@@ -579,6 +580,8 @@ public static class Linter
             }
 
             findings.AddRange(ArabicPunctuationAnalyzer.Analyze(entry.Value, content));
+            if (needsDiacritics)
+                findings.AddRange(StrayDiacriticAnalyzer.Analyze(entry.Value, content));
 
             if (needsNormalization)
                 findings.AddRange(NormalizationAnalyzer.Analyze(entry.Value, content));

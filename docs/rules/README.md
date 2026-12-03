@@ -33,6 +33,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`PresentationForm`](#presentationform) | warning | unicode | no | 0.6.0 | yes |
 | [`StaleBaseline`](#stalebaseline) | warning | configuration | no | 0.5.0 | no |
 | [`StaleSuppression`](#stalesuppression) | warning | configuration | no | 0.5.0 | no |
+| [`StrayDiacritic`](#straydiacritic) | warning | arabic | no | 0.7.25 | yes |
 | [`Tatweel`](#tatweel) | warning | unicode | no | 0.6.0 | yes |
 | [`UnbalancedIsolates`](#unbalancedisolates) | error | bidi | no | 0.1.0 | yes |
 | [`UnisolatedLatin`](#unisolatedlatin) | warning | bidi | yes | 0.1.0 | yes |
@@ -272,6 +273,14 @@ This is a load, format, or configuration diagnostic. It cannot be suppressed or 
 An ignore rule did not match a finding, matched only findings that were already suppressed, or expired.
 
 This is a load, format, or configuration diagnostic. It cannot be suppressed or reconfigured; fix the input and rerun BidiLint.
+
+## StrayDiacritic
+
+**Stray Arabic diacritic** · warning · arabic · since 0.7.25
+
+An Arabic diacritic (U+064B through U+065F, or the superscript alef U+0670) does not follow an Arabic letter. Shadda plus another haraka on the same letter is normal. Tatweel stays on Tatweel.
+
+Suppress with an `ignore` entry, or change the severity under `rules.StrayDiacritic`.
 
 ## Tatweel
 
