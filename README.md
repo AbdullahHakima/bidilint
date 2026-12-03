@@ -160,6 +160,7 @@ Configurable rules:
 | `MissingKey` | error |
 | `ExtraKey` | warning |
 | `EmptyValue` | warning |
+| `UntranslatedValue` | warning |
 | `PlaceholderMismatch` | error |
 | `PlaceholderSyntax` | error |
 | `PlaceholderType` | error |
@@ -348,6 +349,7 @@ Compared against the base culture:
 | `HtmlUnbalanced` | error | A tag is unclosed, a close tag has no match, or a close tag does not match the open tag |
 | `ExtraKey` | warning | A key here does not exist in the base file (dead text) |
 | `EmptyValue` | warning | The value is empty or whitespace |
+| `UntranslatedValue` | warning | The value is identical to the base and contains letters |
 
 File integrity:
 
@@ -440,7 +442,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.8: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.9: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -483,6 +485,10 @@ characters for display. `range` remains the source span.
   Values are resolved as one paragraph; multi-paragraph splitting and
   line-level UI context are not modeled yet, and no CSS computed direction or
   runtime DOM is available.
+- `UntranslatedValue` warns when a translation is identical to the base and
+  contains letters. `{0}` and other values with no letters are ignored.
+  `rules.UntranslatedValue.allow` lists whole values that may stay in the
+  source language.
 - `MarkupMismatch` compares the sequence of HTML/XML tag names with the base
   value. `HtmlUnbalanced` reports a close tag with no match, a close tag that
   does not match the innermost open tag, and a tag that is never closed.

@@ -283,7 +283,7 @@ public class ConfigTests
         var resolution = ConfigLoader.Load(configPath);
 
         Assert.Single(resolution.Errors);
-        Assert.Contains("only supported by rules that match Latin terms", resolution.Errors[0], StringComparison.Ordinal);
+        Assert.Contains("only supported by UnisolatedLatin and UntranslatedValue", resolution.Errors[0], StringComparison.Ordinal);
     }
 
     [Fact]

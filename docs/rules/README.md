@@ -36,6 +36,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`UnisolatedLatin`](#unisolatedlatin) | warning | bidi | no | 0.1.0 | yes |
 | [`UnreadablePath`](#unreadablepath) | error | discovery | no | 0.3.0 | no |
 | [`UnsupportedFile`](#unsupportedfile) | error | discovery | no | 0.3.0 | no |
+| [`UntranslatedValue`](#untranslatedvalue) | warning | structure | no | 0.7.9 | yes |
 
 ## BaseCultureMissing
 
@@ -292,3 +293,11 @@ This is a load, format, or configuration diagnostic. It cannot be suppressed or 
 An explicitly selected file is not in a supported locale format.
 
 This is a load, format, or configuration diagnostic. It cannot be suppressed or reconfigured; fix the input and rerun BidiLint.
+
+## UntranslatedValue
+
+**Untranslated value** · warning · structure · since 0.7.9
+
+The translated value is identical to the base value and still contains letters outside placeholders. Placeholder-only values such as {0}, %s, and {{name}} are ignored. rules.UntranslatedValue.allow lists whole values that may stay in the source language.
+
+Suppress with an `ignore` entry, or change the severity under `rules.UntranslatedValue`.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "tool": "BidiLint",
-  "version": "0.7.8",
+  "version": "0.7.9",
   "unicodeVersion": "17.0.0",
   "baseCulture": "en",
   "files": [
@@ -64,7 +64,7 @@
   ],
   "keyCount": 88,
   "errors": 8,
-  "warnings": 14,
+  "warnings": 15,
   "infos": 0,
   "suppressed": 0,
   "elapsedMilliseconds": 0,
@@ -397,6 +397,41 @@
           "column": 40
         }
       }
+    },
+    {
+      "severity": "warning",
+      "code": "UntranslatedValue",
+      "culture": "ar",
+      "key": "normalization.benign",
+      "message": "Value is identical to en.",
+      "file": "rules/locales/ar/messages.json",
+      "range": {
+        "start": {
+          "line": 17,
+          "column": 27
+        },
+        "end": {
+          "line": 17,
+          "column": 33
+        }
+      },
+      "related": [
+        {
+          "message": "Base value.",
+          "file": "rules/locales/en/messages.json",
+          "range": {
+            "start": {
+              "line": 17,
+              "column": 27
+            },
+            "end": {
+              "line": 17,
+              "column": 33
+            }
+          },
+          "key": "normalization.benign"
+        }
+      ]
     },
     {
       "severity": "warning",

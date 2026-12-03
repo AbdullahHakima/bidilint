@@ -530,7 +530,7 @@ internal static class ConfigLoader
             if (allow.Count > 0 && !metadata.AllowsTerms)
             {
                 errors.Add(
-                    $"rules.{code}.allow is only supported by rules that match Latin terms such as UnisolatedLatin.");
+                    $"rules.{code}.allow is only supported by UnisolatedLatin and UntranslatedValue.");
             }
 
             rules.Add(code, new RuleConfig(configuredSeverity, disabled, allow));
