@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.22** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.23** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -84,6 +84,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.20 | `benchmarks/BidiLint.Benchmarks` times the same 100k-entry shape locally and prints elapsed time and allocated bytes. The CI gate stays the five-second test |
 | 0.7.21 | `--output <path>` writes the report to a file. `-` keeps standard output. A missing parent directory is a usage error |
 | 0.7.22 | GitLab CI recipe publishes a JUnit report, and the Azure Pipelines recipe prints MSBuild diagnostics. Both install the published tool |
+| 0.7.23 | README indexes every release since 0.7.2 and documents the JSON `fix` field, parallel parsing, the benchmarks project, and the glossary config |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports

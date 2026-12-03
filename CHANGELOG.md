@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.7.23] - 2026-12-03
+
+### Added
+
+- The README indexes every release from 0.7.3 through 0.7.23. Baseline files,
+  gettext `.po`, and Android `strings.xml` stay documented where they already
+  lived, because they shipped before 0.7.3.
+- The config sample includes `glossary` and `placeholderDialectOverrides`.
+- JSON output documents the `fix` object. The development section shows how
+  to run the benchmarks project. Parallel parsing is described with the other
+  limitations.
+
+### Changed
+
+- The roadmap blurb no longer lists per-path dialects, ordinal categories,
+  SARIF, and `--fix` as future work. Those shipped in 0.7.4, 0.7.5, 0.7.7,
+  and 0.7.18.
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **578 tests pass**.
+
 ## [0.7.22] - 2026-12-03
 
 ### Added
