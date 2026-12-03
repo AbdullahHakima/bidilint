@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.3** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.4** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -65,6 +65,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.1 | Flattened plural-group pairing for Nextcloud-style JSON arrays, Android `<plurals>`, and gettext `msgstr[n]`; group-level placeholder union; extra plural forms no longer produce `ExtraKey`; named Android groups still require `other`; field-corpus verification |
 | 0.7.2 | i18next v4 plural suffix key grouping (`_zero`, `_one`, `_two`, `_few`, `_many`, `_other`) at any JSON nesting depth; extra target categories reuse the group-level union; recognized one-form `_other` targets work; multi-form lone `_other`, lone `_one` keys, ARB, generic arrays, and Nextcloud arrays remain ordinary/incomplete |
 | 0.7.3 | `PluralMismatch` for CLDR 47 cardinal categories on ICU keywords, Android quantities, and i18next suffixes; i18next `_zero` stays legal; Vietnamese is one-form; `selectordinal` and gettext numeric forms remain unchecked |
+| 0.7.4 | Per-path `placeholderDialectOverrides`; the first matching glob wins and other files keep `placeholderDialects`; a comparison is skipped when either file resolves to `none` |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -75,8 +76,9 @@ span-aware document model. The 0.6 engine passes the full Unicode 17.0.0
 completes inside the CI budget. The 0.7.1 Nextcloud field run removed only the
 known flattened-plural false positives and introduced no new findings. The
 0.7.2 i18next slice adds grouping without changing those field-corpus counts.
-0.7.3 adds `PluralMismatch` for CLDR 47 cardinal categories. Ordinal
-`selectordinal` categories and per-path dialect overrides are still open.
+0.7.3 adds `PluralMismatch` for CLDR 47 cardinal categories. 0.7.4 adds
+per-path placeholder dialect overrides. Ordinal `selectordinal` categories
+are still open.
 
 ### Honest audit after 0.7.3
 
@@ -89,7 +91,7 @@ engine are in place. The remaining gaps below drive the next phases.
 | Load failures | Malformed JSON/XML/PO/.strings, bad encodings, duplicate keys, and flattening collisions produce positioned diagnostics | Size limits, partial-parse recovery, and diagnostics for every ignored implicit candidate |
 | Provenance | Per-document entries with source spans; format-specific parser positions; comparison findings link to the base; bidi findings map decoded values back to source ranges where the format allows it | Snippets, SARIF, and edit ranges for fixes |
 | Text output | Relative `path:line:column`, code, key, message, related base location, quiet/color modes, suppression counts | Snippets, SARIF/GitHub annotations, output files, and MSBuild/JUnit formats |
-| Placeholders | AST comparison for .NET composite, ICU, printf, i18next/Angular/Mustache, Rails, and JavaScript; escaped braces; syntax and format/type rules; ICU branch text remains bidi-analyzed; flattened JSON/Android/PO and i18next v4 suffix groups are paired by key and culture; CLDR 47 cardinal categories are checked by `PluralMismatch` | Per-path dialect overrides (0.7.x); ordinal `selectordinal` categories |
+| Placeholders | AST comparison for .NET composite, ICU, printf, i18next/Angular/Mustache, Rails, and JavaScript; escaped braces; syntax and format/type rules; ICU branch text remains bidi-analyzed; flattened JSON/Android/PO and i18next v4 suffix groups are paired by key and culture; CLDR 47 cardinal categories are checked by `PluralMismatch`; per-path dialect overrides select the parser | Ordinal `selectordinal` categories |
 | Bidi checks | Script-aware RTL detection; UAX #9 resolved levels; span-aware isolation, control, depth, number-adjacency, mixed-numeral, presentation-form, NFC, and tatweel rules; escaped logical/run-level explanations in text and JSON; built-in mitigation recognition; Trojan Source and invisible-control security rules with reasoned waivers | SARIF (0.8) |
 | Culture model | BCP-47 validation, explicit layouts, neutral-resource mapping to `--base`, config overrides and custom layout names | Base auto-detection when neutral resources are ambiguous, and custom tags (1.1) |
 | Config | `bidilint.json`/JSONC, published schema, discovery, `--config`, `--no-config`, `--init`, include/exclude, layouts/files, rules, terms, RTL cultures, isolation wrappers, output policy | Path-scoped rule severity overrides (0.8), YAML config |
@@ -454,7 +456,7 @@ RTL ordering.
         JavaScript templates (`${name}`).
 - [x] Dialect is inferred per format and overridable in config; a message is
       never parsed as two dialects at once.
-- [ ] Dialect overrides per path (0.7.x).
+- [x] Dialect overrides per path (0.7.4).
 - [x] Placeholder rules:
       - syntax errors and unmatched braces;
       - missing, extra, renamed, and duplicate arguments;
@@ -491,7 +493,7 @@ independently configurable. Flattened plural-group parity was completed in
       extra plural forms instead of reporting `ExtraKey` (0.7.1).
 - [x] i18next `_one`/`_other` key grouping, nesting, and plural-aware keys
       (0.7.2).
-- [ ] Per-path placeholder dialect overrides.
+- [x] Per-path placeholder dialect overrides (0.7.4).
 - [x] Validate CLDR cardinal plural categories for the target culture (0.7.3). Ordinal `selectordinal` categories and gettext numeric indexes remain later work.
 - [ ] Markup parity and attribute placeholders.
 - [ ] Value rules and opt-in glossary/brand-term checks.

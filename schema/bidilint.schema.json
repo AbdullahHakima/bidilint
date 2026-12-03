@@ -117,6 +117,25 @@
       "items": { "enum": ["auto", "braced", "dotnet", "icu", "printf", "i18next", "angular", "rails", "javascript", "mustache", "handlebars", "none"] },
       "description": "Placeholder syntax to understand. auto infers a dialect from the format and value; dotnet, icu, printf, i18next, angular, rails, javascript, and mustache select one explicitly; none disables placeholder comparison."
     },
+    "placeholderDialectOverrides": {
+      "type": "array",
+      "description": "Per-path placeholder dialects. The first matching path wins. Paths are globs relative to the config file. Files that match nothing keep placeholderDialects.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "dialect"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Glob relative to the config file, such as legacy/**/*.json."
+          },
+          "dialect": {
+            "enum": ["auto", "braced", "dotnet", "icu", "printf", "i18next", "angular", "rails", "javascript", "mustache", "handlebars", "none"]
+          }
+        }
+      }
+    },
     "numeralPolicy": {
       "enum": ["mixed", "allow", "western", "arabic-indic", "extended-arabic-indic"],
       "description": "mixed flags strings using more than one recognized numeral system; allow disables the check; western, arabic-indic, and extended-arabic-indic enforce one system."

@@ -88,6 +88,12 @@ and the five-app run are the real dropped printf arguments above. Generic JSON
 arrays and Android `<string-array>` remain indexed lists and still report extra
 items. Regression coverage is `tests/BidiLint.Tests/PluralGroupTests.cs`.
 
+### 0.7.4: per-path placeholder dialects
+
+`placeholderDialectOverrides` does not change the checked-in corpus or the
+Nextcloud trees, which were not re-measured. Regression coverage is
+`tests/BidiLint.Tests/DialectOverrideTests.cs`.
+
 ### 0.7.3: CLDR cardinal categories
 
 `PluralMismatch` checks CLDR 47 cardinal keywords. The Nextcloud trees were

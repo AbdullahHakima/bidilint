@@ -76,6 +76,8 @@ internal sealed record AllowedLatinTerm(
             CaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
 }
 
+internal sealed record PlaceholderDialectOverride(GlobPattern Pattern, PlaceholderDialect Dialect);
+
 internal sealed record OutputConfig(
     OutputFormat? Format = null,
     bool? Color = null,
@@ -106,6 +108,8 @@ internal sealed class LintConfig
     public IReadOnlySet<string> IsolationWrappers { get; init; } =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public PlaceholderDialect PlaceholderDialect { get; init; } = PlaceholderDialect.Auto;
+    public IReadOnlyList<PlaceholderDialectOverride> DialectOverrides { get; init; } =
+        Array.Empty<PlaceholderDialectOverride>();
     public NumeralPolicy NumeralPolicy { get; init; } = NumeralPolicy.Mixed;
     public IsolationStyle IsolationStyle { get; init; } = IsolationStyle.Isolate;
     public string? BaselinePath { get; init; }
