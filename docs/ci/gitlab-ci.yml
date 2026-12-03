@@ -1,0 +1,14 @@
+# Sample GitLab CI recipe. Copy this job into the repository you want to lint.
+# The JUnit report is the merge-request widget. --output needs the parent
+# directory to exist; the job writes the report in the workspace root.
+
+bidilint:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - dotnet tool install --global BidiLint
+    - export PATH="$PATH:$HOME/.dotnet/tools"
+    - bidilint . --format junit --fail-on error --output bidilint-junit.xml
+  artifacts:
+    when: always
+    reports:
+      junit: bidilint-junit.xml

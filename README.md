@@ -454,7 +454,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.21: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.22: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -612,6 +612,11 @@ published `BidiLint` tool. Findings are GitHub annotations.
     path: src/locales
     fail-on: error
 ```
+
+The same install-and-run shape is in the [GitLab CI](docs/ci/gitlab-ci.yml)
+recipe, which publishes a JUnit report, and the
+[Azure Pipelines](docs/ci/azure-pipelines.yml) recipe, which prints MSBuild
+diagnostics. Copy the job into the repository you want to lint.
 
 A pre-commit hook is in [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml).
 Install the `bidilint` tool on `PATH`, then add:

@@ -1,0 +1,22 @@
+# Sample Azure Pipelines recipe. Copy these steps into the pipeline that
+# builds the repository you want to lint. The MSBuild format is
+# file(line,col): warning CODE: message, which Azure DevOps can surface
+# from the script log.
+
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      version: 8.0.x
+
+  - script: |
+      dotnet tool install --global BidiLint
+      export PATH="$PATH:$HOME/.dotnet/tools"
+      bidilint . --format msbuild --fail-on error
+    displayName: BidiLint

@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.22] - 2026-12-03
+
+### Added
+
+- `docs/ci/gitlab-ci.yml` installs BidiLint and publishes a JUnit report with
+  `--format junit --output bidilint-junit.xml`.
+- `docs/ci/azure-pipelines.yml` installs BidiLint and prints MSBuild
+  diagnostics with `--format msbuild`.
+- Copy either recipe into the repository you want to lint. They install the
+  published tool, unlike the GitHub Action, which packs this source tree when
+  it is present.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **577 tests pass**.
+
 ## [0.7.21] - 2026-12-03
 
 ### Added

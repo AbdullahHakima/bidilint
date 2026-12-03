@@ -31,4 +31,35 @@ public class CiRecipeTests
         Assert.Contains("language: system", text, StringComparison.Ordinal);
         Assert.Contains("pass_filenames: false", text, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void GitLabRecipe_PublishesJUnit()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            TestPaths.RepositoryRoot,
+            "docs",
+            "ci",
+            "gitlab-ci.yml"));
+
+        Assert.Contains("dotnet tool install --global BidiLint", text, StringComparison.Ordinal);
+        Assert.Contains("--format junit", text, StringComparison.Ordinal);
+        Assert.Contains("--fail-on error", text, StringComparison.Ordinal);
+        Assert.Contains("--output bidilint-junit.xml", text, StringComparison.Ordinal);
+        Assert.Contains("junit: bidilint-junit.xml", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AzurePipelinesRecipe_UsesMsBuildOutput()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            TestPaths.RepositoryRoot,
+            "docs",
+            "ci",
+            "azure-pipelines.yml"));
+
+        Assert.Contains("UseDotNet@2", text, StringComparison.Ordinal);
+        Assert.Contains("dotnet tool install --global BidiLint", text, StringComparison.Ordinal);
+        Assert.Contains("--format msbuild", text, StringComparison.Ordinal);
+        Assert.Contains("--fail-on error", text, StringComparison.Ordinal);
+    }
 }
