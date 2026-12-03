@@ -164,6 +164,8 @@ Configurable rules:
 | `PlaceholderSyntax` | error |
 | `PlaceholderType` | error |
 | `PluralMismatch` | error |
+| `MarkupMismatch` | error |
+| `HtmlUnbalanced` | error |
 | `UnisolatedLatin` | warning |
 | `MixedNumerals` | warning |
 | `PresentationForm` | warning |
@@ -342,6 +344,8 @@ Compared against the base culture:
 | `PlaceholderSyntax` | error | A placeholder is malformed or unclosed |
 | `PlaceholderType` | error | A placeholder's format specifier or argument type differs from the base |
 | `PluralMismatch` | error | A cardinal or ordinal plural category is not one CLDR 47 assigns to this culture |
+| `MarkupMismatch` | error | HTML or XML tag names differ from the base value |
+| `HtmlUnbalanced` | error | A tag is unclosed, a close tag has no match, or a close tag does not match the open tag |
 | `ExtraKey` | warning | A key here does not exist in the base file (dead text) |
 | `EmptyValue` | warning | The value is empty or whitespace |
 
@@ -436,7 +440,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.7: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.8: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -479,6 +483,13 @@ characters for display. `range` remains the source span.
   Values are resolved as one paragraph; multi-paragraph splitting and
   line-level UI context are not modeled yet, and no CSS computed direction or
   runtime DOM is available.
+- `MarkupMismatch` compares the sequence of HTML/XML tag names with the base
+  value. `HtmlUnbalanced` reports a close tag with no match, a close tag that
+  does not match the innermost open tag, and a tag that is never closed.
+  `<br>` and `<br/>` are the same empty tag, as are the other HTML void tags.
+  A less-than sign that is not a complete tag, such as `a < b`, is ignored.
+  Translated text inside tags is not compared. Attribute placeholders are
+  still checked by the placeholder rules.
 - The markup scanner is a small quote-aware fragment scanner for `<bdi>`,
   `<code>`, `dir`, and configured wrappers. It masks tag text but does not build
   or validate a DOM. A wrapper applied only by the UI at render time is

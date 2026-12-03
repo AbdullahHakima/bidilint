@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.7.8] - 2026-12-03
+
+### Added
+
+- `MarkupMismatch` compares the HTML/XML tag sequence in a translation with
+  the base value. Tag names and whether each tag opens, closes, or is empty
+  are compared. Translated text inside the tags is not.
+- `HtmlUnbalanced` reports a closing tag with no match, a closing tag that
+  does not match the innermost open tag, and a tag that is never closed.
+- `<br>` and `<br/>` are the same empty tag, as are the other HTML void tags
+  (`img`, `hr`, `input`, and the rest of that set). A less-than sign that is
+  not a complete tag, such as `a < b`, is not markup.
+- Added regressions for a dropped tag, reordered tags, void tags, an unclosed
+  tag, a stray close, a mismatched close, prose less-than signs, and turning
+  `MarkupMismatch` off.
+
+### Changed
+
+- When either value is unbalanced, `HtmlUnbalanced` is the finding and
+  `MarkupMismatch` is not also reported for that pair. No bidi or security
+  rule behavior changed.
+
+### Tests
+
+- Full suite: **526 tests pass**.
+
 ## [0.7.7] - 2026-12-03
 
 ### Added

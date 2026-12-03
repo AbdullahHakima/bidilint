@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.7** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.8** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -69,6 +69,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.5 | `PluralMismatch` also checks ICU `selectordinal` against CLDR 47 ordinal categories. English ordinals include `two` and `few`; Arabic ordinals are only `other` |
 | 0.7.6 | `--format github` emits GitHub Actions annotations with escaped workflow commands |
 | 0.7.7 | `--format sarif` emits SARIF 2.1.0 with rule metadata, regions, and related base locations |
+| 0.7.8 | `MarkupMismatch` compares HTML/XML tag sequences with the base; `HtmlUnbalanced` reports unclosed and mismatched tags; void tags such as `br` and `img` match with or without a slash |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -94,7 +95,7 @@ engine are in place. The remaining gaps below drive the next phases.
 | Load failures | Malformed JSON/XML/PO/.strings, bad encodings, duplicate keys, and flattening collisions produce positioned diagnostics | Size limits, partial-parse recovery, and diagnostics for every ignored implicit candidate |
 | Provenance | Per-document entries with source spans; format-specific parser positions; comparison findings link to the base; bidi findings map decoded values back to source ranges where the format allows it | Snippets, SARIF, and edit ranges for fixes |
 | Text output | Relative `path:line:column`, code, key, message, related base location, quiet/color modes, suppression counts | Snippets, SARIF/GitHub annotations, output files, and MSBuild/JUnit formats |
-| Placeholders | AST comparison for .NET composite, ICU, printf, i18next/Angular/Mustache, Rails, and JavaScript; escaped braces; syntax and format/type rules; ICU branch text remains bidi-analyzed; flattened JSON/Android/PO and i18next v4 suffix groups are paired by key and culture; CLDR 47 cardinal and ordinal categories are checked by `PluralMismatch`; per-path dialect overrides select the parser | Markup parity and value rules (0.7.x) |
+| Placeholders | AST comparison for .NET composite, ICU, printf, i18next/Angular/Mustache, Rails, and JavaScript; escaped braces; syntax and format/type rules; ICU branch text remains bidi-analyzed; flattened JSON/Android/PO and i18next v4 suffix groups are paired by key and culture; CLDR 47 cardinal and ordinal categories are checked by `PluralMismatch`; per-path dialect overrides select the parser; HTML/XML tag sequences are compared by `MarkupMismatch` | Value and glossary rules (0.7.x) |
 | Bidi checks | Script-aware RTL detection; UAX #9 resolved levels; span-aware isolation, control, depth, number-adjacency, mixed-numeral, presentation-form, NFC, and tatweel rules; escaped logical/run-level explanations in text and JSON; built-in mitigation recognition; Trojan Source and invisible-control security rules with reasoned waivers | SARIF (0.8) |
 | Culture model | BCP-47 validation, explicit layouts, neutral-resource mapping to `--base`, config overrides and custom layout names | Base auto-detection when neutral resources are ambiguous, and custom tags (1.1) |
 | Config | `bidilint.json`/JSONC, published schema, discovery, `--config`, `--no-config`, `--init`, include/exclude, layouts/files, rules, terms, RTL cultures, isolation wrappers, output policy | Path-scoped rule severity overrides (0.8), YAML config |
@@ -471,9 +472,9 @@ RTL ordering.
 - [x] Flattened JSON/Android/PO plural-group parity (0.7.1).
 - [x] Valid CLDR cardinal plural categories per culture (0.7.3) and ordinal `selectordinal` categories (0.7.5).
 - [x] i18next `_one`/`_other` key grouping and nesting (0.7.2).
-- [ ] Markup rules: balanced HTML/XML tags, tag-name sequence parity, and
-      attribute placeholder parity. Compare structure, not translated text
-      (0.7.x).
+- [x] Markup rules: balanced HTML/XML tags and tag-name sequence parity
+      (0.7.8). Attribute text stays in the placeholder comparison. Compare
+      structure, not translated text.
 - [ ] Value rules: untranslated (identical to base) values with an allowlist,
       leading/trailing whitespace, double spaces, newline drift, and empty
       after trimming (0.7.x).
@@ -498,7 +499,7 @@ independently configurable. Flattened plural-group parity was completed in
       (0.7.2).
 - [x] Per-path placeholder dialect overrides (0.7.4).
 - [x] Validate CLDR cardinal plural categories for the target culture (0.7.3) and ordinal `selectordinal` categories (0.7.5). Gettext numeric indexes remain later work.
-- [ ] Markup parity and attribute placeholders.
+- [x] Markup parity (0.7.8). Attribute placeholders stay in the placeholder comparison.
 - [ ] Value rules and opt-in glossary/brand-term checks.
 
 ### 0.8.0 — Actionable output and CI integrations
@@ -653,8 +654,8 @@ until 1.0.
 | `PlaceholderSyntax` | error | 0.7 | Unclosed braces, malformed ICU, invalid printf |
 | `PlaceholderType` | error | 0.7 | Type/format-spec mismatch where metadata exists |
 | `PluralMismatch` | error | 0.7.3 | Named cardinal categories the culture does not use. Missing `other` stays `MissingKey` or `PlaceholderSyntax`. Ordinals are not checked. |
-| `MarkupMismatch` | error | 0.7 | Tag or attribute structure differs from base |
-| `HtmlUnbalanced` | error | 0.7 | Unclosed/overlapping tags in a value |
+| `MarkupMismatch` | error | 0.7.8 | Tag-name sequence differs from the base |
+| `HtmlUnbalanced` | error | 0.7.8 | Unclosed or mismatched tags in a value |
 | `GlossaryMismatch` | warning | 0.7 | Brand/term spelling or casing policy |
 
 ### Bidi, numerals, and Unicode

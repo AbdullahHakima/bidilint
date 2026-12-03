@@ -11,10 +11,12 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`DuplicateKey`](#duplicatekey) | error | format | no | 0.3.0 | no |
 | [`EmptyValue`](#emptyvalue) | warning | structure | no | 0.1.0 | yes |
 | [`ExtraKey`](#extrakey) | warning | structure | no | 0.1.0 | yes |
+| [`HtmlUnbalanced`](#htmlunbalanced) | error | markup | no | 0.7.8 | yes |
 | [`InvisibleControl`](#invisiblecontrol) | error | security | no | 0.6.0 | no |
 | [`IsolateDepth`](#isolatedepth) | warning | bidi | no | 0.6.0 | yes |
 | [`KeyCollision`](#keycollision) | error | format | no | 0.3.0 | no |
 | [`MalformedFile`](#malformedfile) | error | format | no | 0.3.0 | no |
+| [`MarkupMismatch`](#markupmismatch) | error | markup | no | 0.7.8 | yes |
 | [`MissingKey`](#missingkey) | error | structure | no | 0.1.0 | yes |
 | [`MixedNumerals`](#mixednumerals) | warning | bidi | no | 0.1.0 | yes |
 | [`NoLocaleFiles`](#nolocalefiles) | error | discovery | no | 0.3.0 | no |
@@ -91,6 +93,14 @@ A key exists only in the translated resource set. It may be dead text left behin
 
 Suppress with an `ignore` entry, or change the severity under `rules.ExtraKey`.
 
+## HtmlUnbalanced
+
+**Unbalanced markup** · error · markup · since 0.7.8
+
+A value has a closing tag with no match, a closing tag that does not match the open tag, or a tag that is never closed. Void HTML tags such as br and img do not need a close tag.
+
+Suppress with an `ignore` entry, or change the severity under `rules.HtmlUnbalanced`.
+
 ## InvisibleControl
 
 **Invisible control** · error · security · since 0.6.0
@@ -122,6 +132,14 @@ This is a load, format, or configuration diagnostic. It cannot be suppressed or 
 The file could not be decoded or parsed. Fixing the syntax is required before linting can continue.
 
 This is a load, format, or configuration diagnostic. It cannot be suppressed or reconfigured; fix the input and rerun BidiLint.
+
+## MarkupMismatch
+
+**Markup mismatch** · error · markup · since 0.7.8
+
+The HTML or XML tag sequence in a translation differs from the base value. Tag names and open, close, and empty tags are compared. Translated text inside the tags is not.
+
+Suppress with an `ignore` entry, or change the severity under `rules.MarkupMismatch`.
 
 ## MissingKey
 
