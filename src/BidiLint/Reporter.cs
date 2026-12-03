@@ -227,6 +227,7 @@ public static class Reporter
         LocaleFormat.Android => "android",
         LocaleFormat.AppleStrings => "apple-strings",
         LocaleFormat.Po => "po",
+        LocaleFormat.Xliff => "xliff",
         _ => "unknown",
     };
 

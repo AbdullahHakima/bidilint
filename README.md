@@ -276,6 +276,7 @@ compared against its own base.
 | **Apple .strings** | `Resources/en.lproj/Localizable.strings`, `Resources/ar.lproj/Localizable.strings`. `Base.lproj` maps to `--base`. Comments and C-style escapes are parsed. |
 | **gettext PO/POT** | `locale/en/LC_MESSAGES/messages.po`, `locale/ar/LC_MESSAGES/messages.po`, `locale/messages.pot`. `msgid` is the key; `msgctxt` is prefixed as `context|msgid`; plural forms become `msgid[0]`, `msgid[1]`, … and are paired as a plural group. |
 | **Flutter ARB** | `lib/l10n/app_en.arb`, `lib/l10n/app_ar.arb`, or a file with `@@locale`. Metadata keys (`@key`, `@@locale`) are skipped and never linted as user-visible text. |
+| **XLIFF 1.2 / 2.0** | `messages.xlf`, `messages.xliff`, `app.ar.xlf`. `source-language`/`srcLang` and `target-language`/`trgLang` become the two cultures in one resource set. `trans-unit` or `unit` ids are the keys; groups are dotted prefixes. A missing `<target>` is a missing key. Inline `<x id="count"/>` becomes `{count}`. |
 
 A resource set is the relative path with the culture segment removed:
 `locales/en/translation.json` and `locales/ar/translation.json` both belong to
@@ -298,6 +299,7 @@ Placeholder comparison is AST-based. The format selects a default dialect:
 | .resx | .NET composite |
 | Flutter ARB | ICU MessageFormat 1 |
 | Android, Apple .strings, gettext PO/POT | printf |
+| XLIFF | auto-detect |
 
 `placeholderDialects` overrides the default: `auto`, `dotnet` (`braced`),
 `icu`, `printf`, `i18next`, `angular`, `rails`, `javascript`, `mustache`
@@ -446,7 +448,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.13: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.14: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.

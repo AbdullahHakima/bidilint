@@ -7,6 +7,7 @@ public static class LocaleLoader
 {
     private static readonly ILocaleAdapter[] Adapters =
     [
+        new XliffAdapter(),
         new AndroidAdapter(),
         new AppleStringsAdapter(),
         new ArbAdapter(),
@@ -88,10 +89,17 @@ public static class LocaleLoader
                 continue;
             }
 
-            LocaleDocument? document;
             try
             {
-                document = adapter.Load(identity, result.Diagnostics);
+                if (adapter is IMultiCultureAdapter multi)
+                {
+                    result.Documents.AddRange(multi.LoadCultures(identity, result.Diagnostics));
+                }
+                else
+                {
+                    var document = adapter.Load(identity, result.Diagnostics);
+                    if (document is not null) result.Documents.Add(document);
+                }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -101,10 +109,7 @@ public static class LocaleLoader
                     $"Cannot read file: {ex.Message}",
                     file.FullPath,
                     Culture: identity.Culture));
-                continue;
             }
-
-            if (document is not null) result.Documents.Add(document);
         }
 
         result.Documents.Sort((left, right) =>
@@ -126,6 +131,7 @@ public static class LocaleLoader
                 ".xml" => new AndroidAdapter().Load(identity, diagnostics),
                 ".strings" => new AppleStringsAdapter().Load(identity, diagnostics),
                 ".po" or ".pot" => new PoAdapter().Load(identity, diagnostics),
+                ".xlf" or ".xliff" => new XliffAdapter().Load(identity, diagnostics),
                 _ => null,
             };
         }
@@ -165,6 +171,7 @@ public static class LocaleLoader
             ".xml" => LocaleFormat.Android,
             ".strings" => LocaleFormat.AppleStrings,
             ".po" or ".pot" => LocaleFormat.Po,
+            ".xlf" or ".xliff" => LocaleFormat.Xliff,
             _ => LocaleFormat.Json,
         };
 

@@ -140,7 +140,7 @@ internal static class FileDiscovery
                 result.Diagnostics.Add(new Diagnostic(
                     DiagnosticCodes.UnsupportedFile,
                     DiagnosticSeverity.Error,
-                    "Unsupported file type. Expected .json, .resx, .xml, .strings, .po, .pot, or .arb.",
+                    "Unsupported file type. Expected .json, .resx, .xml, .xlf, .xliff, .strings, .po, .pot, or .arb.",
                     path));
             }
             return;
@@ -164,7 +164,9 @@ internal static class FileDiscovery
         extension.Equals(".strings", StringComparison.OrdinalIgnoreCase) ||
         extension.Equals(".po", StringComparison.OrdinalIgnoreCase) ||
         extension.Equals(".pot", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".arb", StringComparison.OrdinalIgnoreCase);
+        extension.Equals(".arb", StringComparison.OrdinalIgnoreCase) ||
+        extension.Equals(".xlf", StringComparison.OrdinalIgnoreCase) ||
+        extension.Equals(".xliff", StringComparison.OrdinalIgnoreCase);
 
     private static bool IsReparsePoint(string directory)
     {
