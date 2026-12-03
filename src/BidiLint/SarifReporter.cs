@@ -3,8 +3,9 @@ using System.Text.Json.Serialization;
 
 namespace BidiLint;
 
-// SARIF 2.1.0 for GitHub code scanning. Visible findings become results.
-// Suppressed findings stay in the JSON report; they are not re-opened here.
+// SARIF 2.1.0 for GitHub code scanning. Visible findings are results.
+// Baselined and ignored findings are the same results with suppressions.
+// A diagnostic fix becomes a SARIF replacement when the rule provides one.
 internal static class SarifReporter
 {
     public const string SpecVersion = "2.1.0";
@@ -36,10 +37,7 @@ internal static class SarifReporter
                         ToolInfo.Version,
                         "https://github.com/AbdullahHakima/bidilint",
                         rules.Select(ToRule).ToList())),
-                    result.Diagnostics
-                        .OrderBy(diagnostic => diagnostic, DiagnosticOrder.ByLocation)
-                        .Select(diagnostic => ToResult(diagnostic, result.WorkingDirectory, ruleIndex))
-                        .ToList()),
+                    Results(result, ruleIndex)),
             ]);
 
         return JsonSerializer.Serialize(report, JsonOptions);
@@ -58,7 +56,8 @@ internal static class SarifReporter
     private static SarifResult ToResult(
         Diagnostic diagnostic,
         string workingDirectory,
-        Dictionary<string, int> ruleIndex)
+        Dictionary<string, int> ruleIndex,
+        IReadOnlyList<SarifSuppression>? suppressions)
     {
         var message = diagnostic.Key is null
             ? diagnostic.Message
@@ -75,9 +74,59 @@ internal static class SarifReporter
             new SarifMessage(message),
             [ToLocation(diagnostic.FilePath, diagnostic.Span, workingDirectory)],
             related,
+            ToFixes(diagnostic, workingDirectory),
+            suppressions,
             diagnostic.Culture is null && diagnostic.Key is null
                 ? null
                 : new SarifResultProperties(diagnostic.Culture, diagnostic.Key));
+    }
+
+    private static List<SarifResult> Results(LintResult result, Dictionary<string, int> ruleIndex)
+    {
+        var results = result.Diagnostics
+            .OrderBy(diagnostic => diagnostic, DiagnosticOrder.ByLocation)
+            .Select(diagnostic => ToResult(diagnostic, result.WorkingDirectory, ruleIndex, null))
+            .ToList();
+        results.AddRange(result.Suppressed
+            .OrderBy(item => item.Diagnostic, DiagnosticOrder.ByLocation)
+            .Select(item => ToResult(
+                item.Diagnostic,
+                result.WorkingDirectory,
+                ruleIndex,
+                [ToSuppression(item)])));
+        return results;
+    }
+
+    private static SarifSuppression ToSuppression(SuppressedDiagnostic suppressed)
+    {
+        var justification = suppressed.Source == "baseline"
+            ? suppressed.Reason ?? "Accepted in the baseline."
+            : suppressed.Reason ?? "Suppressed by an ignore entry.";
+        return new SarifSuppression("external", "accepted", justification);
+    }
+
+    private static List<SarifFix>? ToFixes(Diagnostic diagnostic, string workingDirectory)
+    {
+        if (diagnostic.Fixes is not { Count: > 0 }) return null;
+
+        var fixes = new List<SarifFix>();
+        foreach (var fix in diagnostic.Fixes)
+        {
+            if (fix.Edits.Count == 0) continue;
+            fixes.Add(new SarifFix(
+                new SarifMessage(fix.Title),
+                [
+                    new SarifArtifactChange(
+                        ToLocation(diagnostic.FilePath, null, workingDirectory).PhysicalLocation.ArtifactLocation,
+                        fix.Edits
+                            .Select(edit => new SarifReplacement(
+                                ToRegion(edit.Span) ?? new SarifRegion(1, 1, null, null),
+                                string.IsNullOrEmpty(edit.NewText) ? null : new SarifInsertedContent(edit.NewText)))
+                            .ToList()),
+                ]));
+        }
+
+        return fixes.Count == 0 ? null : fixes;
     }
 
     private static SarifRelatedLocation ToRelated(RelatedDiagnostic related, string workingDirectory) =>
@@ -161,7 +210,29 @@ internal static class SarifReporter
         [property: JsonPropertyName("message")] SarifMessage Message,
         [property: JsonPropertyName("locations")] IReadOnlyList<SarifLocation> Locations,
         [property: JsonPropertyName("relatedLocations")] IReadOnlyList<SarifRelatedLocation>? RelatedLocations,
+        [property: JsonPropertyName("fixes")] List<SarifFix>? Fixes,
+        [property: JsonPropertyName("suppressions")] IReadOnlyList<SarifSuppression>? Suppressions,
         [property: JsonPropertyName("properties")] SarifResultProperties? Properties);
+
+    private sealed record SarifSuppression(
+        [property: JsonPropertyName("kind")] string Kind,
+        [property: JsonPropertyName("status")] string Status,
+        [property: JsonPropertyName("justification")] string Justification);
+
+    private sealed record SarifFix(
+        [property: JsonPropertyName("description")] SarifMessage Description,
+        [property: JsonPropertyName("artifactChanges")] IReadOnlyList<SarifArtifactChange> ArtifactChanges);
+
+    private sealed record SarifArtifactChange(
+        [property: JsonPropertyName("artifactLocation")] SarifArtifactLocation ArtifactLocation,
+        [property: JsonPropertyName("replacements")] IReadOnlyList<SarifReplacement> Replacements);
+
+    private sealed record SarifReplacement(
+        [property: JsonPropertyName("deletedRegion")] SarifRegion DeletedRegion,
+        [property: JsonPropertyName("insertedContent")] SarifInsertedContent? InsertedContent);
+
+    private sealed record SarifInsertedContent(
+        [property: JsonPropertyName("text")] string Text);
 
     private sealed record SarifResultProperties(
         [property: JsonPropertyName("culture")] string? Culture,

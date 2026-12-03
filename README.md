@@ -446,7 +446,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.11: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.12: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -457,7 +457,8 @@ Elapsed time varies between runs.
 GitHub code scanning. The driver lists every rule. Each visible finding is a
 result with `ruleId`, level (`error`, `warning`, or `note`), a relative
 artifact URI, a region when the finding has a span, and related locations for
-the base string. Suppressed findings stay in the JSON report.
+the base string. A baselined or ignored finding is the same result with an
+external suppression. A diagnostic fix becomes a SARIF replacement.
 
 `--format github` (or `output.format: "github"`) prints GitHub Actions
 workflow commands (`::error`, `::warning`, `::notice`) with `file`, `line`,
