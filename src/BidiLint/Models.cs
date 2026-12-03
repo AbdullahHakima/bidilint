@@ -8,6 +8,7 @@ public enum LocaleFormat
     Android,
     AppleStrings,
     Po,
+    Xliff,
 }
 
 // One parsed file. Entries keep their source span so diagnostics can point at

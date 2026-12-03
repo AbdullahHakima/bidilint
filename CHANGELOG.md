@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.7.14] - 2026-12-03
+
+### Added
+
+- XLIFF 1.2 and 2.0 files (`.xlf` and `.xliff`) are locale files. `source-language`
+  / `srcLang` and `target-language` / `trgLang` become two cultures in one
+  resource set, so a bilingual file is compared without a second path.
+- `trans-unit` and `unit` ids are keys. Group ids are dotted prefixes. A unit
+  with more than one XLIFF 2 segment uses `id#2` for the later segments.
+- A missing `<target>` is `MissingKey`. Inline `<x id="count"/>` (and `ph`,
+  `bx`, `ex`) becomes `{count}` so placeholder comparison can see it.
+- A culture suffix on the file name (`app.ar.xlf`) supplies the target
+  language when the file does not.
+- Added regressions for a dropped `{0}`, an inline `<x>`, XLIFF 2, a missing
+  target, and a non-xliff root.
+
+### Changed
+
+- `.resx`, Android `strings.xml`, Apple `.strings`, and gettext `.po` were
+  already supported. YAML and `.xcstrings` are still not.
+
+### Tests
+
+- Full suite: **553 tests pass**.
+
 ## [0.7.13] - 2026-12-03
 
 ### Added

@@ -318,7 +318,7 @@ public static class Cli
         writer.WriteLine("  --help              Show this help.");
         writer.WriteLine("  --version           Show the version.");
         writer.WriteLine();
-        writer.WriteLine("Formats: JSON, .resx, Android res/values XML, Apple .strings, gettext PO/POT, Flutter ARB.");
+        writer.WriteLine("Formats: JSON, .resx, Android res/values XML, Apple .strings, gettext PO/POT, Flutter ARB, XLIFF.");
         writer.WriteLine("Config: bidilint.json (JSONC), discovered upward from the target path.");
         writer.WriteLine("Exit codes: 0 clean · 1 usage/config · 2 input/path · 3 no locale files or base missing ·");
         writer.WriteLine("            4 findings · 5 internal error.");
