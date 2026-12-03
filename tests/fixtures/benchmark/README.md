@@ -1,7 +1,8 @@
 # 100k-entry benchmark fixture
 
 The benchmark workload is generated deterministically by
-`tests/BidiLint.Tests/BenchmarkTests.cs` instead of checking 500 generated JSON
+`tests/BidiLint.Tests/BenchmarkTests.cs` and by
+`benchmarks/BidiLint.Benchmarks` instead of checking 500 generated JSON
 files into the repository. It models a localization tree with:
 
 - 250 independent resource sets;
