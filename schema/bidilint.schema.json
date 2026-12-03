@@ -158,7 +158,7 @@
       "additionalProperties": false,
       "properties": {
         "format": {
-          "enum": ["text", "json"],
+          "enum": ["text", "json", "github"],
           "description": "Report format. Defaults to text."
         },
         "color": {

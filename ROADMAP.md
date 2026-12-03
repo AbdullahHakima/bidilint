@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.5** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.6** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -67,6 +67,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.3 | `PluralMismatch` for CLDR 47 cardinal categories on ICU keywords, Android quantities, and i18next suffixes; i18next `_zero` stays legal; Vietnamese is one-form; `selectordinal` and gettext numeric forms remain unchecked |
 | 0.7.4 | Per-path `placeholderDialectOverrides`; the first matching glob wins and other files keep `placeholderDialects`; a comparison is skipped when either file resolves to `none` |
 | 0.7.5 | `PluralMismatch` also checks ICU `selectordinal` against CLDR 47 ordinal categories. English ordinals include `two` and `few`; Arabic ordinals are only `other` |
+| 0.7.6 | `--format github` emits GitHub Actions annotations with escaped workflow commands |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -512,8 +513,8 @@ independently configurable. Flattened plural-group parity was completed in
       by rule and culture.
 - [ ] SARIF 2.1.0 with rule metadata, locations, related locations, fixes, and
       baseline state. Validate against the official schema.
-- [ ] GitHub annotations (`::error file=...,line=...,col=...::...`) with
-      correct escaping.
+- [x] GitHub annotations (`::error file=...,line=...,col=...::...`) with
+      correct escaping (0.7.6). SARIF remains 0.8.
 - [ ] MSBuild and JUnit formatters; `--output <path|->`.
 - [ ] Color only on a TTY; honor `NO_COLOR` and `--no-color`; never rely on
       color to convey severity.

@@ -4,6 +4,7 @@ internal enum OutputFormat
 {
     Text,
     Json,
+    GitHub,
 }
 
 internal sealed record CliOptions(
@@ -354,9 +355,12 @@ internal static class CommandLineParser
             case "json":
                 format = OutputFormat.Json;
                 return true;
+            case "github":
+                format = OutputFormat.GitHub;
+                return true;
             default:
                 format = OutputFormat.Text;
-                errors.Add($"Unknown format: {value} (expected text or json).");
+                errors.Add($"Unknown format: {value} (expected text, json, or github).");
                 return false;
         }
     }

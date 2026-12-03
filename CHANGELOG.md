@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.7.6] - 2026-12-03
+
+### Added
+
+- `--format github` and `output.format: "github"` print GitHub Actions
+  workflow commands. Errors, warnings, and infos become `::error`,
+  `::warning`, and `::notice`, with `file`, `line`, `col`, `endLine`,
+  `endColumn`, and `title`. The message includes the key when there is one.
+- Command properties escape `%`, CR, LF, `:`, and `,`. The message escapes
+  `%`, CR, and LF. `--quiet` omits warning and notice annotations.
+- Added regressions for a spanned `PluralMismatch`, quiet mode, config
+  `output.format`, and a comma in a file name.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **513 tests pass**.
+
 ## [0.7.5] - 2026-12-03
 
 ### Added
