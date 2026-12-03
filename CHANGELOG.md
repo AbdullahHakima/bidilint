@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.25] - 2026-12-03
+
+### Added
+
+- `StrayDiacritic` warns when an Arabic diacritic (U+064B–U+065F or the
+  superscript alef U+0670) does not follow an Arabic letter. A haraka stacked
+  on shadda is quiet. Tatweel remains `Tatweel`.
+- The rule can be set to `off`.
+
+### Changed
+
+- No other rule behavior changed.
+
+### Tests
+
+- Full suite: **584 tests pass**.
+
 ## [0.7.24] - 2026-12-03
 
 ### Added
