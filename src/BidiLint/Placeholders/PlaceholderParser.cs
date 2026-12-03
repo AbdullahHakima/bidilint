@@ -830,7 +830,8 @@ internal static class PlaceholderParser
                     selector,
                     branchStart,
                     branchLength,
-                    branchTokens));
+                    branchTokens,
+                    selectorStart));
             }
 
             if (!closed)

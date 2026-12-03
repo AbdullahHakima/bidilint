@@ -88,6 +88,16 @@ and the five-app run are the real dropped printf arguments above. Generic JSON
 arrays and Android `<string-array>` remain indexed lists and still report extra
 items. Regression coverage is `tests/BidiLint.Tests/PluralGroupTests.cs`.
 
+### 0.7.3: CLDR cardinal categories
+
+`PluralMismatch` checks CLDR 47 cardinal keywords. The Nextcloud trees were
+not re-measured for this release. They store plurals as `_::_` arrays rather
+than i18next suffixes, and their Arabic, Persian, and Hebrew copy uses
+categories those languages have. The checked-in RTL corpus has no plural
+categories, so its finding counts stay at the 0.7.2 totals aside from the
+version string. Regression coverage is
+`tests/BidiLint.Tests/PluralCategoryTests.cs`.
+
 ### 0.7.2: i18next suffix keys
 
 The Nextcloud corpus stores plurals as `_singular_::_plural_` arrays, not as

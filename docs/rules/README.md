@@ -25,6 +25,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`PlaceholderMismatch`](#placeholdermismatch) | error | placeholder | no | 0.1.0 | yes |
 | [`PlaceholderSyntax`](#placeholdersyntax) | error | placeholder | no | 0.7.0 | yes |
 | [`PlaceholderType`](#placeholdertype) | error | placeholder | no | 0.7.0 | yes |
+| [`PluralMismatch`](#pluralmismatch) | error | plural | no | 0.7.3 | yes |
 | [`PresentationForm`](#presentationform) | warning | unicode | no | 0.6.0 | yes |
 | [`StaleBaseline`](#stalebaseline) | warning | configuration | no | 0.5.0 | no |
 | [`StaleSuppression`](#stalesuppression) | warning | configuration | no | 0.5.0 | no |
@@ -201,6 +202,14 @@ Suppress with an `ignore` entry, or change the severity under `rules.Placeholder
 The placeholder name is present, but its format specifier or argument type differs from the base value.
 
 Suppress with an `ignore` entry, or change the severity under `rules.PlaceholderType`.
+
+## PluralMismatch
+
+**Plural category mismatch** · error · plural · since 0.7.3
+
+A named cardinal plural category is not one CLDR 47 assigns to this culture. ICU plural keywords and Android quantity values are checked. An explicit ICU value such as =0 is not a category. i18next _zero is allowed because i18next uses it for a count of 0. selectordinal keywords and gettext numeric forms are not checked.
+
+Suppress with an `ignore` entry, or change the severity under `rules.PluralMismatch`.
 
 ## PresentationForm
 

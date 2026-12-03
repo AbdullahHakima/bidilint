@@ -163,6 +163,7 @@ Configurable rules:
 | `PlaceholderMismatch` | error |
 | `PlaceholderSyntax` | error |
 | `PlaceholderType` | error |
+| `PluralMismatch` | error |
 | `UnisolatedLatin` | warning |
 | `MixedNumerals` | warning |
 | `PresentationForm` | warning |
@@ -300,11 +301,13 @@ i18next/Angular/Mustache placeholders, Rails `%{name}`, and JavaScript
 literal `{{...}}` without another placeholder), set the dialect explicitly.
 
 ICU plural and select messages compare argument names, the required `other`
-branch, select branch parity, and nested placeholders. Plural categories may
-differ by language; extra categories such as Arabic
-`zero`/`two`/`few`/`many` are allowed. Branch message text remains visible to
-bidi and security analysis; only ICU syntax, selectors, braces, `#`, and nested
-placeholders are masked.
+branch, select branch parity, and nested placeholders. Extra categories such
+as Arabic `zero`/`two`/`few`/`many` are allowed when CLDR assigns them to the
+target culture. `PluralMismatch` reports a cardinal keyword the culture does
+not use. An explicit value such as `=0` is not a category, and `selectordinal`
+is not checked. Branch message text remains visible to bidi and security
+analysis; only ICU syntax, selectors, braces, `#`, and nested placeholders are
+masked.
 
 Flattened plural groups from Nextcloud-style JSON arrays, Android `<plurals>`,
 gettext plural forms, and i18next v4 suffix keys are paired by group. i18next
@@ -332,6 +335,7 @@ Compared against the base culture:
 | `PlaceholderMismatch` | error | Placeholders differ from the base: missing, extra, renamed, or ICU branch structure |
 | `PlaceholderSyntax` | error | A placeholder is malformed or unclosed |
 | `PlaceholderType` | error | A placeholder's format specifier or argument type differs from the base |
+| `PluralMismatch` | error | A cardinal plural category is not one CLDR 47 assigns to this culture |
 | `ExtraKey` | warning | A key here does not exist in the base file (dead text) |
 | `EmptyValue` | warning | The value is empty or whitespace |
 
@@ -426,7 +430,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.2: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.3: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -492,25 +496,31 @@ characters for display. `range` remains the source span.
   recognized one-form cultures. In a multi-form culture a lone `_other` remains
   incomplete, so missing base categories are reported. In a recognized one-form
   culture a lone `_other` is treated as plural even if it was intended as an
-  ordinary key; full CLDR category validation is planned. Custom i18next plural
-  separators and v3 `_plural`/numeric forms are not grouped yet.
-  Additional target categories are accepted instead of reported as `ExtraKey`,
-  and placeholder parity is compared over the union of non-empty branches so a
-  singular branch may omit the count. A placeholder missing from every branch
-  is still reported. Exact ICU selector variants are paired and compared in
-  full; unmatched extra categories are checked against the base union. Generic
-  JSON arrays and Android `<string-array>` remain indexed lists and still report
-  extra and missing items.
+  ordinary key. One-form languages follow CLDR 47, including Vietnamese.
+  Custom i18next plural separators and v3 `_plural`/numeric forms are not
+  grouped yet. Additional target categories are accepted instead of reported
+  as `ExtraKey`, and placeholder parity is compared over the union of
+  non-empty branches so a singular branch may omit the count. A placeholder
+  missing from every branch is still reported. Exact ICU selector variants are
+  paired and compared in full; unmatched extra categories are checked against
+  the base union. Generic JSON arrays and Android `<string-array>` remain
+  indexed lists and still report extra and missing items.
+- `PluralMismatch` checks CLDR 47 cardinal categories on ICU plural keywords,
+  Android `quantity` values, and grouped i18next suffixes. `other` is always
+  legal. i18next `_zero` is legal even when the language has no zero category,
+  because i18next selects it for a count of 0. Android `quantity="zero"` and
+  the ICU keyword `zero` are not. An unknown language does not produce a
+  finding for a real keyword such as `few`; a keyword that is not a CLDR
+  category, such as `others`, is still reported. `selectordinal` and gettext
+  `msgstr[n]` indexes are not checked.
 - Branch-specific placeholder drops inside a plural group are not reported
   individually yet. Same-selector swaps and swaps between two variants that
   both add categories remain invisible because those variants are merged or
   handled by the union check. The group-level union is the 0.7.x contract.
-  CLDR plural category validation per culture is still planned for 0.7.x.
 - ICU messages inside a single JSON or ARB value are compared with the ICU AST.
   ICU comparison checks argument names, required `other`, select branch parity,
-  and nested placeholders. It does not yet validate that every plural category
-  is legal for the target culture; that CLDR-category check is planned for
-  0.7.x.
+  and nested placeholders. Cardinal category legality is `PluralMismatch`, not
+  part of placeholder parity.
 - Auto-detection is heuristic. Set `placeholderDialects` explicitly when a
   value is ambiguous, especially when literal double braces are not
   placeholders.
@@ -525,7 +535,7 @@ characters for display. `range` remains the source span.
 ## Roadmap
 
 The detailed plan from the current 0.7 foundation to a production-ready 1.0 -
-per-path dialects, CLDR plural categories, SARIF, safe auto-fix, and release
+per-path dialects, ordinal plural categories, SARIF, safe auto-fix, and release
 gates - lives in [ROADMAP.md](ROADMAP.md).
 
 ## Development

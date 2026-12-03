@@ -1,5 +1,48 @@
 # Changelog
 
+## [0.7.3] - 2026-12-03
+
+### Added
+
+- `PluralMismatch` reports a named cardinal plural category that CLDR 47 does
+  not assign to that culture. ICU plural keywords and Android `quantity`
+  values are checked against the culture of the file that contains them.
+  Explicit ICU values such as `=0` are exact matches and are not categories.
+- i18next suffix groups use the same table. `_few` in English, `_one` in
+  Japanese, and `_two` in French are reported. `_zero` stays legal on JSON
+  suffix keys because i18next selects it when the count is 0, including for
+  languages whose CLDR set has no zero category. Android `quantity="zero"`
+  and the ICU keyword `zero` do not get that exception.
+- One-form i18next grouping now follows the CLDR 47 "other"-only set.
+  Vietnamese (`vi`) is one-form, so a lone `_other` is a complete group.
+  A language that is not in the CLDR table stays multi-form.
+- Added regressions for English, French, Hebrew, Arabic, Japanese,
+  Vietnamese, and an unknown language (`tg`); ICU `=0`, nested plurals, and
+  `selectordinal`; i18next `_zero`; Android quantities; gettext numeric
+  forms; and turning the rule down or off.
+
+### Changed
+
+- `selectordinal` keywords are not checked. English ordinals use `two` and
+  `few`, which are not English cardinal categories, so applying the cardinal
+  table there would be a false positive. Gettext `msgstr[n]` indexes are not
+  categories and stay unchecked.
+- A keyword that is not a CLDR category, such as `others`, is reported even
+  when the language is missing from the table. A real keyword such as `few`
+  is not reported for an unknown language.
+- Tests use Microsoft.NET.Test.Sdk 18.12.0 (Dependabot PR #32). The
+  18.12.0 notes describe CVE-2026-105544 in `Microsoft.TestPlatform.CLI`.
+  That package is not a dependency of Microsoft.NET.Test.Sdk, so the patched
+  CLI still comes from the .NET SDK rather than from this package reference.
+  The bump builds, and the suite passes on SDK 8.0.428.
+- No bidi or security rule behavior changed. The checked-in RTL corpus and
+  storefront samples do not gain findings. The Nextcloud field trees were not
+  re-measured for this release.
+
+### Tests
+
+- Full suite: **485 tests pass**.
+
 ## [0.7.2] - 2026-10-27
 
 ### Added
