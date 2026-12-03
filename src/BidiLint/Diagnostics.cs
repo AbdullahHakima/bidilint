@@ -77,6 +77,7 @@ public static class DiagnosticCodes
     public const string PresentationForm = nameof(PresentationForm);
     public const string Normalization = nameof(Normalization);
     public const string Tatweel = nameof(Tatweel);
+    public const string ArabicPunctuation = nameof(ArabicPunctuation);
     public const string UnbalancedIsolates = nameof(UnbalancedIsolates);
     public const string BidiControl = nameof(BidiControl);
     public const string BidiOverride = nameof(BidiOverride);

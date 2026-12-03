@@ -578,6 +578,8 @@ public static class Linter
                     markup));
             }
 
+            findings.AddRange(ArabicPunctuationAnalyzer.Analyze(entry.Value, content));
+
             if (needsNormalization)
                 findings.AddRange(NormalizationAnalyzer.Analyze(entry.Value, content));
 
