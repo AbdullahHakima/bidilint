@@ -119,6 +119,10 @@ public static class Cli
                 GitHubAnnotations.Write(result, stdout, quiet);
             else if (format == OutputFormat.Sarif)
                 stdout.WriteLine(SarifReporter.Render(result));
+            else if (format == OutputFormat.JUnit)
+                JUnitReporter.Write(result, stdout, quiet);
+            else if (format == OutputFormat.MsBuild)
+                MsBuildReporter.Write(result, stdout, quiet);
             else
                 Reporter.Print(result, stdout, new ReporterOptions(quiet, useColor));
 
@@ -275,6 +279,8 @@ public static class Cli
         OutputFormat.Json => "json",
         OutputFormat.GitHub => "github",
         OutputFormat.Sarif => "sarif",
+        OutputFormat.JUnit => "junit",
+        OutputFormat.MsBuild => "msbuild",
         _ => "text",
     };
 
@@ -294,9 +300,8 @@ public static class Cli
         writer.WriteLine();
         writer.WriteLine("  <path>              Folder or file to lint. May be repeated.");
         writer.WriteLine("  --base <culture>    Base culture other cultures are compared against (default: en).");
-        writer.WriteLine("  --format text|json|github|sarif");
+        writer.WriteLine("  --format text|json|github|sarif|junit|msbuild");
         writer.WriteLine("                      Output format. Defaults to text.");
-        writer.WriteLine("                      github emits Actions annotations. sarif is SARIF 2.1.0.");
         writer.WriteLine("  --fail-on <level>   error (default), warning, or none.");
         writer.WriteLine("  --strict            Alias for --fail-on warning.");
         writer.WriteLine("  --max-warnings <n>  Fail when the warning count exceeds n.");

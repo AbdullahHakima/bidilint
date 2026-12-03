@@ -173,7 +173,7 @@
       "additionalProperties": false,
       "properties": {
         "format": {
-          "enum": ["text", "json", "github", "sarif"],
+          "enum": ["text", "json", "github", "sarif", "junit", "msbuild"],
           "description": "Report format. Defaults to text."
         },
         "color": {

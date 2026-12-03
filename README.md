@@ -35,7 +35,7 @@ skipped.
 | Option | Meaning |
 | --- | --- |
 | `--base <culture>` | Source culture compared against; defaults to `en` or `baseCulture` from config. |
-| `--format text\|json\|github\|sarif` | Report format; defaults to `text` or `output.format` from config. `github` prints GitHub Actions annotations. `sarif` prints SARIF 2.1.0. |
+| `--format text\|json\|github\|sarif\|junit\|msbuild` | Report format. `github` prints Actions annotations, `sarif` prints SARIF 2.1.0, `junit` prints JUnit XML, and `msbuild` prints `file(line,col): warning CODE: message`. |
 | `--fail-on error\|warning\|none` | Findings threshold for exit code `4`; defaults to `error`. |
 | `--strict` | Alias for `--fail-on warning`. |
 | `--max-warnings <n>` | Fail when the warning count is greater than `n`. |
@@ -446,12 +446,17 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.12: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.13: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
 
 ## JSON output
+
+`--format junit` prints a JUnit XML report. Errors and warnings are failures.
+Infos are skipped. A clean run is one passing `lint` testcase. `--format msbuild`
+prints `file(line,col): warning CODE: message` so Visual Studio and MSBuild
+can jump to the finding. `--quiet` omits warnings in both.
 
 `--format sarif` (or `output.format: "sarif"`) prints a SARIF 2.1.0 log for
 GitHub code scanning. The driver lists every rule. Each visible finding is a

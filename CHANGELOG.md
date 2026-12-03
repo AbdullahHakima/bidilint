@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.13] - 2026-12-03
+
+### Added
+
+- `--format junit` and `output.format: "junit"` write a JUnit XML report.
+  Errors and warnings are failures. Infos are skipped. A clean run is one
+  passing `lint` testcase. Text in the XML is escaped.
+- `--format msbuild` and `output.format: "msbuild"` write
+  `file(line,col): warning CODE: message [key]`, the line format MSBuild and
+  Visual Studio use to jump to a diagnostic.
+- `--quiet` omits warnings in both formats.
+- Added regressions for a clean JUnit run, escaped failure text, an MSBuild
+  warning line, and quiet mode.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite count is recorded after `dotnet test`.
+
 ## [0.7.12] - 2026-12-03
 
 ### Added
