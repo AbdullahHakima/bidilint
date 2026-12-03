@@ -32,7 +32,8 @@ internal sealed record CliOptions(
     bool Fix = false,
     bool Diff = false,
     bool Check = false,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    bool Watch = false);
 
 internal sealed record CliParseResult(
     CliOptions? Options,
@@ -65,6 +66,7 @@ internal static class CommandLineParser
         "--diff",
         "--check",
         "--output",
+        "--watch",
     ];
 
     public static CliParseResult Parse(string[] args)
@@ -92,6 +94,7 @@ internal static class CommandLineParser
         var diff = false;
         var check = false;
         var outputPath = (string?)null;
+        var watch = false;
         var showHelp = false;
         var showVersion = false;
         var endOfOptions = false;
@@ -187,6 +190,12 @@ internal static class CommandLineParser
             if (!endOfOptions && arg == "--check")
             {
                 check = true;
+                continue;
+            }
+
+            if (!endOfOptions && arg == "--watch")
+            {
+                watch = true;
                 continue;
             }
 
@@ -371,7 +380,8 @@ internal static class CommandLineParser
                 fix,
                 diff,
                 check,
-                string.IsNullOrWhiteSpace(outputPath) ? null : outputPath)
+                string.IsNullOrWhiteSpace(outputPath) ? null : outputPath,
+                watch)
             : null;
 
         return new CliParseResult(options, showHelp, showVersion, errors);

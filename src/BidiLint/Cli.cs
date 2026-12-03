@@ -41,6 +41,8 @@ public static class Cli
         try
         {
             if (options.Init) return Init(options, cwd, stdout, stderr);
+            if (options.Watch)
+                return Watch(args, options, cwd, stdout, stderr, workingDirectory, environment);
 
             var resolution = ConfigLoader.Resolve(
                 options.ConfigPath,
@@ -217,6 +219,39 @@ public static class Cli
         }
     }
 
+    private static int Watch(
+        string[] args,
+        CliOptions options,
+        string workingDirectory,
+        TextWriter stdout,
+        TextWriter stderr,
+        string? runDirectory,
+        IReadOnlyDictionary<string, string>? environment)
+    {
+        var forwarded = args.Where(arg => arg != "--watch").ToArray();
+        using var waiter = new FileChangeWaiter(options.Paths, workingDirectory, options.OutputPath);
+        using var cancellation = new CancellationTokenSource();
+        void Cancel(object? sender, ConsoleCancelEventArgs eventArgs)
+        {
+            eventArgs.Cancel = true;
+            cancellation.Cancel();
+        }
+
+        Console.CancelKeyPress += Cancel;
+        try
+        {
+            return WatchLoop.Run(
+                () => Run(forwarded, stdout, stderr, runDirectory, environment),
+                waiter,
+                stdout,
+                cancellation.Token);
+        }
+        finally
+        {
+            Console.CancelKeyPress -= Cancel;
+        }
+    }
+
     private static int Init(
         CliOptions options,
         string workingDirectory,
@@ -376,6 +411,7 @@ public static class Cli
         writer.WriteLine("  --diff              Print a unified diff of those edits without writing.");
         writer.WriteLine("  --check             Exit with code 4 when a safe fix would change a file.");
         writer.WriteLine("  --output <path>     Write the report to a file. Use - for standard output.");
+        writer.WriteLine("  --watch             Re-lint when a file under the path changes. Ctrl+C stops.");
         writer.WriteLine("  --debug             Print config details and full exceptions.");
         writer.WriteLine("  --help              Show this help.");
         writer.WriteLine("  --version           Show the version.");
