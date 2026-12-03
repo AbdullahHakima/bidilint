@@ -229,6 +229,7 @@ public static class Reporter
         LocaleFormat.Po => "po",
         LocaleFormat.Xliff => "xliff",
         LocaleFormat.Xcstrings => "xcstrings",
+        LocaleFormat.Yaml => "yaml",
         _ => "unknown",
     };
 

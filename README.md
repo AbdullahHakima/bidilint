@@ -278,6 +278,7 @@ compared against its own base.
 | **Flutter ARB** | `lib/l10n/app_en.arb`, `lib/l10n/app_ar.arb`, or a file with `@@locale`. Metadata keys (`@key`, `@@locale`) are skipped and never linted as user-visible text. |
 | **XLIFF 1.2 / 2.0** | `messages.xlf`, `messages.xliff`, `app.ar.xlf`. `source-language`/`srcLang` and `target-language`/`trgLang` become the two cultures in one resource set. `trans-unit` or `unit` ids are the keys; groups are dotted prefixes. A missing `<target>` is a missing key. Inline `<x id="count"/>` becomes `{count}`. |
 | **Apple .xcstrings** | `Localizable.xcstrings`. Each `localizations` entry is a culture in one resource set. `stringUnit.value` is the string. Plural `variations` become `key[one]`, `key[other]` and are paired as a plural group. |
+| **YAML** | `en.yml`, `ar.yaml`, `locales/en/app.yaml`. Nested maps flatten to dotted keys. Plain, single-quoted, and double-quoted scalars are read. Multiline scalars, lists, flow collections, anchors, and tabs are a `MalformedFile` instead of a guess. |
 
 A resource set is the relative path with the culture segment removed:
 `locales/en/translation.json` and `locales/ar/translation.json` both belong to
@@ -296,7 +297,7 @@ Placeholder comparison is AST-based. The format selects a default dialect:
 
 | Format | Default dialect |
 | --- | --- |
-| JSON / JSONC | auto-detect |
+| JSON / JSONC, YAML | auto-detect |
 | .resx | .NET composite |
 | Flutter ARB | ICU MessageFormat 1 |
 | Android, Apple .strings, gettext PO/POT | printf |
@@ -449,7 +450,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.16: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.17: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
