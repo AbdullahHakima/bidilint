@@ -145,6 +145,26 @@ public static class Linter
                 continue;
             }
 
+            if (MarkupAnalyzer.FindMismatch(baseEntry.Value, entry.Value, baseSet.Culture) is { } markup)
+            {
+                result.Diagnostics.Add(new Diagnostic(
+                    DiagnosticCodes.MarkupMismatch,
+                    DiagnosticSeverity.Error,
+                    markup.Message,
+                    entry.Document.FilePath,
+                    MapSpan(entry, markup.Start, markup.Length),
+                    set.Culture,
+                    key,
+                    new[]
+                    {
+                        new RelatedDiagnostic(
+                            "Base value.",
+                            baseEntry.Document.FilePath,
+                            MapSpan(baseEntry, 0, baseEntry.Value.Length) ?? baseEntry.Span,
+                            key),
+                    }));
+            }
+
             // Plural placeholder parity is checked once for the whole group
             // only when the target group exists. If the target is missing the
             // group (for example it has _one but no _other), the surviving
@@ -424,6 +444,18 @@ public static class Linter
                     set.Culture,
                     entry.Key));
                 continue;
+            }
+
+            foreach (var issue in MarkupAnalyzer.FindUnbalanced(entry.Value))
+            {
+                result.Diagnostics.Add(new Diagnostic(
+                    DiagnosticCodes.HtmlUnbalanced,
+                    DiagnosticSeverity.Error,
+                    issue.Message,
+                    entry.Document.FilePath,
+                    MapSpan(entry, issue.Start, issue.Length),
+                    set.Culture,
+                    entry.Key));
             }
 
             var placeholderDialect = DialectFor(config, entry);
