@@ -5,6 +5,7 @@ internal enum OutputFormat
     Text,
     Json,
     GitHub,
+    Sarif,
 }
 
 internal sealed record CliOptions(
@@ -358,9 +359,12 @@ internal static class CommandLineParser
             case "github":
                 format = OutputFormat.GitHub;
                 return true;
+            case "sarif":
+                format = OutputFormat.Sarif;
+                return true;
             default:
                 format = OutputFormat.Text;
-                errors.Add($"Unknown format: {value} (expected text, json, or github).");
+                errors.Add($"Unknown format: {value} (expected text, json, github, or sarif).");
                 return false;
         }
     }
