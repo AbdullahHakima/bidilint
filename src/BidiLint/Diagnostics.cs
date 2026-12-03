@@ -63,6 +63,7 @@ public static class DiagnosticCodes
     public const string MissingKey = nameof(MissingKey);
     public const string ExtraKey = nameof(ExtraKey);
     public const string EmptyValue = nameof(EmptyValue);
+    public const string UntranslatedValue = nameof(UntranslatedValue);
     public const string PlaceholderMismatch = nameof(PlaceholderMismatch);
     public const string PlaceholderSyntax = nameof(PlaceholderSyntax);
     public const string PlaceholderType = nameof(PlaceholderType);

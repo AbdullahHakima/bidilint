@@ -52,9 +52,12 @@ public class RtlCorpusTests
         Assert.Equal(8, result.Documents.Count);
         Assert.Equal(88, result.KeyCount);
         Assert.Equal(8, result.ErrorCount);
-        Assert.Equal(14, result.WarningCount);
+        Assert.Equal(15, result.WarningCount);
         Assert.Equal(0, result.InfoCount);
-        Assert.All(result.Diagnostics, diagnostic => Assert.Contains(diagnostic.Code, RuleCodes));
+        Assert.All(result.Diagnostics, diagnostic =>
+            Assert.True(
+                RuleCodes.Contains(diagnostic.Code) ||
+                diagnostic.Code == DiagnosticCodes.UntranslatedValue));
         Assert.All(result.Diagnostics, diagnostic => Assert.NotNull(diagnostic.Span));
         Assert.All(result.Diagnostics, diagnostic => Assert.NotNull(diagnostic.FilePath));
 

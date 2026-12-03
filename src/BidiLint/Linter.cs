@@ -145,6 +145,31 @@ public static class Linter
                 continue;
             }
 
+            if (UntranslatedValueRule.IsUntranslated(
+                    baseEntry.Value,
+                    entry.Value,
+                    config,
+                    entry.Document.Format,
+                    DialectFor(config, entry)))
+            {
+                result.Diagnostics.Add(new Diagnostic(
+                    DiagnosticCodes.UntranslatedValue,
+                    DiagnosticSeverity.Warning,
+                    $"Value is identical to {baseSet.Culture}.",
+                    entry.Document.FilePath,
+                    entry.Span,
+                    set.Culture,
+                    key,
+                    new[]
+                    {
+                        new RelatedDiagnostic(
+                            "Base value.",
+                            baseEntry.Document.FilePath,
+                            baseEntry.Span,
+                            key),
+                    }));
+            }
+
             if (MarkupAnalyzer.FindMismatch(baseEntry.Value, entry.Value, baseSet.Culture) is { } markup)
             {
                 result.Diagnostics.Add(new Diagnostic(

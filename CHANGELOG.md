@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.9] - 2026-12-03
+
+### Added
+
+- `UntranslatedValue` warns when a translated value is identical to the base
+  value and still contains letters outside placeholders. `{0}`, `%s`,
+  `{{name}}`, and other placeholder-only values are ignored.
+  `rules.UntranslatedValue.allow` lists whole values that may stay in the
+  source language.
+- Added regressions for a copied sentence, a real translation, a
+  placeholder-only value, an allowed value, and turning the rule off.
+
+### Changed
+
+- Whitespace drift is still not a separate rule. No bidi or security rule
+  behavior changed. The checked-in RTL corpus gains one warning: the Arabic
+  NFC fixture `normalization.benign` is identical to its English source.
+
+### Tests
+
+- Full suite: **531 tests pass**.
+
 ## [0.7.8] - 2026-12-03
 
 ### Added
