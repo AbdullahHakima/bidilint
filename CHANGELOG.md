@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.26] - 2026-12-03
+
+### Added
+
+- `--watch` lints once, then again when a file under a target path changes.
+  Runs are separated by `---`. Ctrl+C stops the process. Changes are debounced,
+  and writes to the `--output` file do not retrigger a run.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **587 tests pass**.
+
 ## [0.7.25] - 2026-12-03
 
 ### Added
