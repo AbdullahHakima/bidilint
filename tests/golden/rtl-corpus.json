@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "tool": "BidiLint",
-  "version": "0.7.17",
+  "version": "0.7.18",
   "unicodeVersion": "17.0.0",
   "baseCulture": "en",
   "files": [
@@ -96,6 +96,10 @@
             "level": 2
           }
         ]
+      },
+      "fix": {
+        "title": "Wrap in LRI..PDI",
+        "replacement": "\u2066BidiLint\u2069"
       }
     },
     {
@@ -183,6 +187,10 @@
             "level": 2
           }
         ]
+      },
+      "fix": {
+        "title": "Wrap in LRI..PDI",
+        "replacement": "\u2066BidiLint\u2069"
       }
     },
     {
@@ -248,6 +256,10 @@
             "level": 2
           }
         ]
+      },
+      "fix": {
+        "title": "Wrap in LRI..PDI",
+        "replacement": "\u2066BidiLint\u2069"
       }
     },
     {
@@ -550,6 +562,10 @@
             "level": 2
           }
         ]
+      },
+      "fix": {
+        "title": "Wrap in LRI..PDI",
+        "replacement": "\u2066BidiLint\u2069"
       }
     },
     {

@@ -261,11 +261,11 @@ internal static class RuleCatalog
             "Unisolated Latin run",
             "bidi",
             DiagnosticSeverity.Warning,
-            Fixable: false,
+            Fixable: true,
             SinceVersion: "0.1.0",
             BaselineAllowed: true,
             AllowsTerms: true,
-            "A Latin brand, command, URL, code term, or other left-to-right run is not isolated inside RTL text, uses the wrong isolate direction, or crosses an isolate boundary."),
+            "A Latin brand, command, URL, code term, or other left-to-right run is not isolated inside RTL text, uses the wrong isolate direction, or crosses an isolate boundary. --fix wraps a plain-text run in LRI..PDI when the source span is inside the value and the run is outside markup, placeholders, and existing isolates."),
         new(
             DiagnosticCodes.MixedNumerals,
             "Mixed numerals",

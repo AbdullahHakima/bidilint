@@ -28,7 +28,10 @@ internal sealed record CliOptions(
     bool Init = false,
     string? BaselinePath = null,
     bool NoBaseline = false,
-    bool UpdateBaseline = false);
+    bool UpdateBaseline = false,
+    bool Fix = false,
+    bool Diff = false,
+    bool Check = false);
 
 internal sealed record CliParseResult(
     CliOptions? Options,
@@ -57,6 +60,9 @@ internal static class CommandLineParser
         "--baseline",
         "--no-baseline",
         "--update-baseline",
+        "--fix",
+        "--diff",
+        "--check",
     ];
 
     public static CliParseResult Parse(string[] args)
@@ -80,6 +86,9 @@ internal static class CommandLineParser
         var baselinePath = (string?)null;
         var noBaseline = false;
         var updateBaseline = false;
+        var fix = false;
+        var diff = false;
+        var check = false;
         var showHelp = false;
         var showVersion = false;
         var endOfOptions = false;
@@ -157,6 +166,24 @@ internal static class CommandLineParser
             if (!endOfOptions && arg == "--update-baseline")
             {
                 updateBaseline = true;
+                continue;
+            }
+
+            if (!endOfOptions && arg == "--fix")
+            {
+                fix = true;
+                continue;
+            }
+
+            if (!endOfOptions && arg == "--diff")
+            {
+                diff = true;
+                continue;
+            }
+
+            if (!endOfOptions && arg == "--check")
+            {
+                check = true;
                 continue;
             }
 
@@ -283,6 +310,10 @@ internal static class CommandLineParser
                 errors.Add("--init and --no-config cannot be used together.");
             if (init && paths.Count > 0)
                 errors.Add("--init does not accept a path; it writes bidilint.json in the working directory or at --config.");
+            if (fix && check)
+                errors.Add("--fix and --check cannot be used together.");
+            if (diff && check)
+                errors.Add("--diff and --check cannot be used together.");
 
             if (!CultureTag.TryParse(baseCulture, out var tag))
             {
@@ -318,7 +349,10 @@ internal static class CommandLineParser
                 init,
                 baselinePath,
                 noBaseline,
-                updateBaseline)
+                updateBaseline,
+                fix,
+                diff,
+                check)
             : null;
 
         return new CliParseResult(options, showHelp, showVersion, errors);

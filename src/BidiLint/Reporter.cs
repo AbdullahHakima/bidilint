@@ -147,7 +147,16 @@ public static class Reporter
                             level.Length,
                             level.Level))
                         .ToList(),
-                    diagnostic.Bidi.Visual));
+                    diagnostic.Bidi.Visual),
+            ToJsonFix(diagnostic));
+
+    private static JsonFix? ToJsonFix(Diagnostic diagnostic)
+    {
+        if (diagnostic.Fixes is not { Count: > 0 }) return null;
+        var fix = diagnostic.Fixes[0];
+        if (fix.Edits.Count == 0) return null;
+        return new JsonFix(fix.Title, fix.Edits[0].NewText);
+    }
 
     private static string FormatLevels(BidiExplanation explanation)
     {
@@ -274,7 +283,10 @@ public static class Reporter
         JsonRange? Range,
         List<JsonRelated>? Related,
         string? HelpUri,
-        JsonBidi? Bidi);
+        JsonBidi? Bidi,
+        JsonFix? Fix);
+
+    private sealed record JsonFix(string Title, string Replacement);
 
     private sealed record JsonBidi(
         string Logical,

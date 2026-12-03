@@ -586,6 +586,7 @@ public static class Linter
 
             foreach (var finding in findings)
             {
+                var fix = IsolationFix.TryCreate(entry, finding);
                 result.Diagnostics.Add(new Diagnostic(
                     finding.Code,
                     finding.Severity,
@@ -594,7 +595,8 @@ public static class Linter
                     MapSpan(entry, finding),
                     set.Culture,
                     entry.Key,
-                    Bidi: finding.Bidi));
+                    Bidi: finding.Bidi,
+                    Fixes: fix is null ? null : new[] { fix }));
             }
         }
     }

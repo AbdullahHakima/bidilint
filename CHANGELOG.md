@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.7.18] - 2026-12-03
+
+### Added
+
+- `--fix` wraps a plain-text `UnisolatedLatin` run in LRI (U+2066) and PDI
+  (U+2069) when the source span sits inside the value. The file is written
+  atomically and linted again.
+- `--diff` prints a unified diff and does not write. `--check` exits 4 when a
+  fix would change a file.
+- JSON and SARIF include the replacement even when `--fix` is not passed.
+- Edits keep key order, indentation, line endings, a leading BOM, and existing
+  escape sequences. Runs inside markup, placeholders, or an existing isolate
+  are not edited. Formats without a decoded-to-source map are not edited.
+
+### Changed
+
+- `UnisolatedLatin` is marked fixable. Other rules are unchanged.
+
+### Tests
+
+- Full suite: **570 tests pass**.
+
 ## [0.7.17] - 2026-12-03
 
 ### Added

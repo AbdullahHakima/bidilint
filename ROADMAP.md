@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.17** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.18** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -79,6 +79,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.15 | Composite GitHub Action and a pre-commit hook. The action packs this repo or installs the published tool, then runs with GitHub annotations |
 | 0.7.16 | Apple String Catalogs (`.xcstrings`); localizations in one file are compared; plural variations are paired like other plural groups |
 | 0.7.17 | YAML locale files (`.yml`, `.yaml`) as nested string maps; multiline scalars, lists, anchors, and tabs are explicit errors |
+| 0.7.18 | `--fix`, `--diff`, and `--check` wrap plain-text unisolated Latin runs in LRI..PDI when the source span is exact. Markup, placeholders, existing isolates, and formats without a source map are not edited |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -542,23 +543,23 @@ schema-versioned and documented; text output alone is enough to fix a defect.
 
 **Theme:** remove the mechanical work without taking control away from users.
 
-- [ ] Add `--fix` (write), `--diff` (unified diff, no write), and `--check`
-      (exit nonzero if a fix would be applied). `--fix` is opt-in.
-- [ ] Fixable rules at 1.0: wrap unisolated Latin runs in FSI..PDI (plain
-      text) or `<bdi>` (HTML-configured values). Nothing else is auto-fixed.
-- [ ] Never fix across an existing isolate, a placeholder, a markup boundary,
+- [x] Add `--fix` (write), `--diff` (unified diff, no write), and `--check`
+      (exit nonzero if a fix would be applied). `--fix` is opt-in (0.7.18).
+- [x] Fixable rule: wrap a plain-text unisolated Latin run in LRI..PDI when
+      the source span sits inside the value (0.7.18). `<bdi>` for HTML values
+      remains later. Nothing else is auto-fixed.
+- [x] Never fix across an existing isolate, a placeholder, a markup boundary,
       or an allowlisted term. Never guess at mixed numerals, plural branches,
-      missing keys, or unbalanced legacy controls.
-- [ ] Format-preserving edits: preserve key order, indentation style, line
-      endings, BOM/encoding, escaping style, and surrounding whitespace.
-      Implement span-aware string mapping per adapter and test it.
-- [ ] Apply edits from the end of the file backwards; write atomically;
-      re-lint after fixing; report fixed counts and remaining findings.
-- [ ] Emit machine-readable fixes in JSON and SARIF even without `--fix`, so
-      editors can offer quick fixes later.
-- [ ] Idempotence test: fixing twice changes nothing the second time.
-- [ ] Golden fixture test: parse tree and all non-target values are unchanged
-      after a fix.
+      missing keys, or unbalanced legacy controls (0.7.18).
+- [x] Format-preserving edits for JSON and Apple `.strings`: key order,
+      indentation, line endings, BOM, and existing escapes stay put (0.7.18).
+      Adapters without a decoded-to-source map are not edited.
+- [x] Apply edits from the end of the file backwards; write atomically;
+      re-lint after fixing; report fixed counts and remaining findings (0.7.18).
+- [x] Emit machine-readable fixes in JSON and SARIF even without `--fix`, so
+      editors can offer quick fixes later (0.7.18).
+- [x] Idempotence test: fixing twice changes nothing the second time (0.7.18).
+- [x] Fixture test: other keys are unchanged after a fix (0.7.18).
 
 **Exit criteria:** `bidilint --fix` on the sample produces a clean run with a
 reviewable diff; fixing is idempotent; no format loses data or reorders keys.

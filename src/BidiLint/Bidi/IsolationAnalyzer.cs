@@ -221,7 +221,8 @@ internal static class IsolationAnalyzer
                     $"Latin run \"{DiagnosticText.Escape(candidate.Text)}\" is not isolated from the surrounding RTL text (resolved level {context.LevelAtChar(candidate.Start)}). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir=\"ltr\".",
                     candidate.Start,
                     candidate.Length,
-                    explanation));
+                    explanation,
+                    Isolate: CanIsolate(value, candidate)));
                 continue;
             }
 
@@ -579,6 +580,22 @@ internal static class IsolationAnalyzer
         }
 
         return true;
+    }
+
+    // A plain-text run can be wrapped in LRI..PDI. Markup, placeholders,
+    // existing isolates, and crossed boundaries stay as findings.
+    private static bool CanIsolate(string value, LatinCandidate candidate)
+    {
+        if (candidate.Kind == LatinCandidateKind.CrossedBoundary) return false;
+        if (value.Contains('<') || value.Contains('>')) return false;
+
+        foreach (var c in candidate.Text)
+        {
+            if (c is '<' or '>' or '{' or '}' or '"' or '\n' or '\r') return false;
+            if (char.IsControl(c) || BidiScanner.IsBidiControl(c)) return false;
+        }
+
+        return candidate.Text.Length > 0;
     }
 
     private static bool IsAllowed(string text, string culture, LintConfig config)

@@ -8,4 +8,5 @@ internal sealed record ValueFinding(
     string Message,
     int Start,
     int Length,
-    BidiExplanation? Bidi = null);
+    BidiExplanation? Bidi = null,
+    bool Isolate = false);
