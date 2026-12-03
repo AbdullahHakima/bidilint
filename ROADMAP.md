@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.12** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.13** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -74,6 +74,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.10 | `WhitespaceDrift` warns when leading or trailing whitespace, newline count, or repeated spaces differ from the base; empty values stay on `EmptyValue` |
 | 0.7.11 | Opt-in `glossary` terms; `GlossaryMismatch` when a base value's term is missing or spelled differently in the translation |
 | 0.7.12 | SARIF results include external suppressions for baselines and ignores, and replacements when a diagnostic carries a fix |
+| 0.7.13 | `--format junit` emits JUnit XML and `--format msbuild` emits `file(line,col): warning CODE: message` |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -521,7 +522,7 @@ independently configurable. Flattened plural-group parity was completed in
       and baseline or ignore suppressions (0.7.7, extended in 0.7.12).
 - [x] GitHub annotations (`::error file=...,line=...,col=...::...`) with
       correct escaping (0.7.6). SARIF remains 0.8.
-- [ ] MSBuild and JUnit formatters; `--output <path|->`.
+- [x] MSBuild and JUnit formatters (0.7.13). `--output <path|->` remains later work.
 - [ ] Color only on a TTY; honor `NO_COLOR` and `--no-color`; never rely on
       color to convey severity.
 - [ ] Broken-pipe handling so `bidilint ... | head` exits cleanly.
