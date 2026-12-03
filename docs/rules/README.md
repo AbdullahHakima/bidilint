@@ -4,6 +4,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 
 | Rule | Default | Category | Fixable | Since | Baseline |
 | --- | --- | --- | --- | --- | --- |
+| [`ArabicPunctuation`](#arabicpunctuation) | warning | arabic | no | 0.7.24 | yes |
 | [`BaseCultureMissing`](#baseculturemissing) | error | structure | no | 0.3.0 | no |
 | [`BidiControl`](#bidicontrol) | error | bidi | no | 0.6.0 | yes |
 | [`BidiOverride`](#bidioverride) | error | security | no | 0.6.0 | no |
@@ -39,6 +40,14 @@ This file is generated from `RuleCatalog` and checked by a test.
 | [`UnsupportedFile`](#unsupportedfile) | error | discovery | no | 0.3.0 | no |
 | [`UntranslatedValue`](#untranslatedvalue) | warning | structure | no | 0.7.9 | yes |
 | [`WhitespaceDrift`](#whitespacedrift) | warning | structure | no | 0.7.10 | yes |
+
+## ArabicPunctuation
+
+**Arabic punctuation** · warning · arabic · since 0.7.24
+
+An ASCII comma, question mark, or semicolon sits next to Arabic letters. Use the Arabic comma (U+060C), question mark (U+061F), or semicolon (U+061B). Commas between digits, and punctuation inside a URL or a placeholder, are ignored.
+
+Suppress with an `ignore` entry, or change the severity under `rules.ArabicPunctuation`.
 
 ## BaseCultureMissing
 

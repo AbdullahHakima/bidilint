@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.24] - 2026-12-03
+
+### Added
+
+- `ArabicPunctuation` warns when an ASCII comma, question mark, or semicolon
+  sits next to Arabic letters. The Arabic marks are U+060C, U+061F, and
+  U+061B.
+- A comma between digits is not a finding. Punctuation inside a URL token or
+  a placeholder is not a finding. The rule can be set to `off`.
+
+### Changed
+
+- No other rule behavior changed. Eastern and Western digit consistency stays
+  on `MixedNumerals` and `numeralPolicy`. Tatweel stays on `Tatweel`.
+
+### Tests
+
+- Full suite: **581 tests pass**.
+
 ## [0.7.23] - 2026-12-03
 
 ### Added
