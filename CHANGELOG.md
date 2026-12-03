@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.7.7] - 2026-12-03
+
+### Added
+
+- `--format sarif` and `output.format: "sarif"` write a SARIF 2.1.0 log for
+  GitHub code scanning. The driver lists every catalog rule with its default
+  level, help URI, and description. Each visible finding is a result with
+  `ruleId`, `ruleIndex`, level (`error`, `warning`, or `note`), a relative
+  artifact URI, a region when the finding has a span, and related locations
+  for the base string.
+- Artifact URIs escape spaces and other reserved characters per path segment.
+- Added regressions for a spanned `PluralMismatch`, a `MissingKey` related
+  location, a warning level, an escaped URI, and config `output.format`.
+
+### Changed
+
+- Suppressed findings stay in the JSON report. They are not repeated in the
+  SARIF log. No rule behavior changed.
+
+### Tests
+
+- Full suite: **517 tests pass**.
+
 ## [0.7.6] - 2026-12-03
 
 ### Added

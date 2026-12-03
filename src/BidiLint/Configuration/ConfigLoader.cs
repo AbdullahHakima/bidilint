@@ -1032,6 +1032,7 @@ internal static class ConfigLoader
                 "text" => OutputFormat.Text,
                 "json" => OutputFormat.Json,
                 "github" => OutputFormat.GitHub,
+                "sarif" => OutputFormat.Sarif,
                 null => null,
                 _ => InvalidOutputFormat(value, errors),
             };
@@ -1075,7 +1076,7 @@ internal static class ConfigLoader
 
     private static OutputFormat? InvalidOutputFormat(string value, List<string> errors)
     {
-        errors.Add($"output.format must be text, json, or github; found \"{value}\".");
+        errors.Add($"output.format must be text, json, github, or sarif; found \"{value}\".");
         return null;
     }
 
