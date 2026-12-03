@@ -1,0 +1,7 @@
+- id: bidilint
+  name: BidiLint
+  description: Lint locale files for bidi and localization defects. Requires the bidilint tool on PATH.
+  entry: bidilint
+  language: system
+  pass_filenames: false
+  args: [".", "--format", "text", "--fail-on", "error"]

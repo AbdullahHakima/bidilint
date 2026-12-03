@@ -1,0 +1,50 @@
+name: BidiLint
+description: Lint localization files for bidi and localization defects.
+
+inputs:
+  path:
+    description: Directory or file to lint.
+    required: false
+    default: .
+  fail-on:
+    description: Finding threshold. error, warning, or none.
+    required: false
+    default: error
+  version:
+    description: NuGet version to install when this checkout is not the BidiLint source tree. Empty installs the latest published package.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Install BidiLint
+      shell: bash
+      env:
+        BIDILINT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        if [ -f src/BidiLint/BidiLint.csproj ]; then
+          dotnet pack src/BidiLint/BidiLint.csproj -c Release -o "${RUNNER_TEMP}/bidilint-nupkg"
+          package="$(find "${RUNNER_TEMP}/bidilint-nupkg" -name 'BidiLint.*.nupkg' | head -n 1)"
+          version="$(basename "$package" | sed -E 's/^BidiLint\.(.*)\.nupkg$/\1/')"
+          dotnet tool uninstall --global BidiLint >/dev/null 2>&1 || true
+          dotnet tool install --global BidiLint --add-source "${RUNNER_TEMP}/bidilint-nupkg" --version "$version"
+        elif [ -n "${BIDILINT_VERSION}" ]; then
+          dotnet tool install --global BidiLint --version "${BIDILINT_VERSION}"
+        else
+          dotnet tool install --global BidiLint
+        fi
+        echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+    - name: Lint
+      shell: bash
+      env:
+        BIDILINT_PATH: ${{ inputs.path }}
+        BIDILINT_FAIL_ON: ${{ inputs.fail-on }}
+      run: bidilint "$BIDILINT_PATH" --format github --fail-on "$BIDILINT_FAIL_ON"
