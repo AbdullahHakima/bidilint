@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.7.19] - 2026-12-03
+
+### Added
+
+- Locale files are parsed in parallel, at most eight at a time. Results are
+  merged in path order, so diagnostics stay in the same order as a sequential
+  load. Discovery itself stays single-threaded.
+- The 100,000-entry benchmark still covers discovery, parsing, comparison, and
+  linting, and it still has to finish within five seconds.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **571 tests pass**.
+
 ## [0.7.18] - 2026-12-03
 
 ### Added

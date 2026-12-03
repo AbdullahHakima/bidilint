@@ -8,10 +8,12 @@ namespace BidiLint.Tests;
 
 // The 100k-entry benchmark fixture is generated deterministically so the
 // repository does not carry 500 generated files. The timed section covers
-// discovery, JSON parsing, comparison, and linting; fixture generation is
-// excluded. The CI gate is intentionally looser than the developer target:
-// 100,000 entries across 500 files must finish within five seconds on a
-// GitHub-hosted runner, while the 1.0 target remains three seconds locally.
+// discovery, parallel JSON parsing, comparison, and linting; fixture
+// generation is excluded. Parsing uses at most eight workers and merges
+// files in path order. The CI gate is intentionally looser than the
+// developer target: 100,000 entries across 500 files must finish within
+// five seconds on a GitHub-hosted runner, while the 1.0 target remains
+// three seconds locally.
 [CollectionDefinition("Performance", DisableParallelization = true)]
 public sealed class PerformanceTestGroup
 {
