@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.7.17] - 2026-12-03
+
+### Added
+
+- YAML locale files (`.yml` and `.yaml`) use the same discovery as JSON:
+  culture-named files (`en.yml`) and culture directories (`locales/ar/app.yaml`).
+- Nested maps flatten to dotted keys. Plain, single-quoted, and double-quoted
+  scalars are read. `#` comments are ignored.
+- Multiline scalars, lists, flow collections, anchors, tags, and tabs produce
+  `MalformedFile` instead of a guessed value.
+- Added regressions for a nested dropped `{0}`, a culture directory, a
+  multiline scalar, and a duplicate key.
+
+### Changed
+
+- No bidi or security rule behavior changed.
+
+### Tests
+
+- Full suite: **563 tests pass**.
+
 ## [0.7.16] - 2026-12-03
 
 ### Added
