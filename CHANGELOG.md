@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.7.4] - 2026-12-03
+
+### Added
+
+- `placeholderDialectOverrides` sets the placeholder dialect for a glob
+  relative to the config file. Each entry is `{ "path", "dialect" }`. The
+  first matching path wins. Files that match nothing keep
+  `placeholderDialects`.
+- Each file is parsed with its own dialect, so a legacy tree can use `icu`
+  while the rest of the repository stays on `auto`. A placeholder comparison
+  is skipped when either file resolves to `none`.
+- Added regressions for a printf override under a global ICU dialect, a
+  `none` override that leaves another tree checked, first-match order, and an
+  unknown dialect name.
+
+### Changed
+
+- No bidi, plural-category, or security rule behavior changed when no
+  overrides are configured.
+
+### Tests
+
+- Full suite: **490 tests pass**.
+
 ## [0.7.3] - 2026-12-03
 
 ### Added

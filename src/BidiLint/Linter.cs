@@ -153,16 +153,19 @@ public static class Linter
 
             if (string.IsNullOrWhiteSpace(entry.Value)) continue;
 
-            if (config.PlaceholderDialect == PlaceholderDialect.None) continue;
+            var baseDialect = DialectFor(config, baseEntry);
+            var targetDialect = DialectFor(config, entry);
+            if (baseDialect == PlaceholderDialect.None || targetDialect == PlaceholderDialect.None)
+                continue;
 
             var baseMessage = PlaceholderParser.Parse(
                 baseEntry.Value,
-                baseSet.PrimaryDocument.Format,
-                config.PlaceholderDialect);
+                baseEntry.Document.Format,
+                baseDialect);
             var targetMessage = PlaceholderParser.Parse(
                 entry.Value,
-                set.PrimaryDocument.Format,
-                config.PlaceholderDialect);
+                entry.Document.Format,
+                targetDialect);
             if (baseMessage.HasIssues || targetMessage.HasIssues) continue;
 
             var comparison = PlaceholderComparer.Compare(baseMessage, targetMessage);
@@ -273,7 +276,11 @@ public static class Linter
         Dictionary<(LocaleFormat Format, string GroupKey), PluralGroup> targetGroups,
         LintConfig config)
     {
-        if (config.PlaceholderDialect == PlaceholderDialect.None) return;
+        if (config.PlaceholderDialect == PlaceholderDialect.None &&
+            config.DialectOverrides.Count == 0)
+        {
+            return;
+        }
 
         foreach (var (groupKey, baseGroup) in baseGroups
                      .OrderBy(pair => pair.Key.GroupKey, StringComparer.Ordinal))
@@ -347,12 +354,15 @@ public static class Linter
         {
             if (string.IsNullOrWhiteSpace(entry.Value)) continue;
 
+            var dialect = DialectFor(config, entry);
+            if (dialect == PlaceholderDialect.None) continue;
+
             parsed.Add(new ParsedGroupEntry(
                 entry,
                 PlaceholderParser.Parse(
                     entry.Value,
                     entry.Document.Format,
-                    config.PlaceholderDialect)));
+                    dialect)));
         }
 
         return parsed;
@@ -416,13 +426,14 @@ public static class Linter
                 continue;
             }
 
-            if (config.PlaceholderDialect != PlaceholderDialect.None &&
+            var placeholderDialect = DialectFor(config, entry);
+            if (placeholderDialect != PlaceholderDialect.None &&
                 PlaceholderParser.MightContain(entry.Value))
             {
                 var placeholderMessage = PlaceholderParser.Parse(
                     entry.Value,
-                    set.PrimaryDocument.Format,
-                    config.PlaceholderDialect);
+                    entry.Document.Format,
+                    placeholderDialect);
                 foreach (var issue in placeholderMessage.Issues)
                 {
                     result.Diagnostics.Add(new Diagnostic(
@@ -489,6 +500,9 @@ public static class Linter
             }
         }
     }
+
+    private static PlaceholderDialect DialectFor(LintConfig config, LocaleEntry entry) =>
+        PlaceholderDialectResolver.Resolve(config, entry.Document.FilePath);
 
     private static Diagnostic PluralMismatch(LocaleEntry entry, string message, SourceSpan? span) =>
         new(

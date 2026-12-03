@@ -198,7 +198,10 @@ isolate their content in the rendered UI. Built-in `<bdi>`, `<code>`,
 `dir="ltr"`, and LRI/FSI/RLI controls are always recognized.
 `placeholderDialects` accepts `auto`, `dotnet` (alias `braced`), `icu`,
 `printf`, `i18next`, `angular`, `rails`, `javascript`, `mustache` (alias
-`handlebars`), and `none`. `auto` infers the dialect from the format and value;
+`handlebars`), and `none`. `placeholderDialectOverrides` is a list of
+`{ "path", "dialect" }` objects. Paths are globs relative to the config file,
+and the first match wins. Files that match nothing keep `placeholderDialects`.
+`auto` infers the dialect from the format and value;
 selecting more than one specific dialect is a config error because a message is
 never parsed as two dialects at once. See [Placeholder dialects](#placeholder-dialects).
 `numeralPolicy` accepts `mixed` (default), `allow`, `western`,
@@ -294,7 +297,10 @@ Placeholder comparison is AST-based. The format selects a default dialect:
 `placeholderDialects` overrides the default: `auto`, `dotnet` (`braced`),
 `icu`, `printf`, `i18next`, `angular`, `rails`, `javascript`, `mustache`
 (`handlebars`), or `none`. Only one specific dialect may be selected; `none`
-disables placeholder comparison. Auto-detection recognizes escaped .NET braces,
+disables placeholder comparison. `placeholderDialectOverrides` sets one
+dialect for a glob, relative to the config file. The first matching path
+wins, and every other file keeps `placeholderDialects`. A comparison is
+skipped when either file resolves to `none`. Auto-detection recognizes escaped .NET braces,
 ICU plural/select, printf positional arguments, double-braced
 i18next/Angular/Mustache placeholders, Rails `%{name}`, and JavaScript
 `${name}`. It is a heuristic: if a JSON value is ambiguous (for example,
@@ -430,7 +436,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.3: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.4: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.

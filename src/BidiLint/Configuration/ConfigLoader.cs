@@ -36,7 +36,7 @@ internal static class ConfigLoader
     {
         "$schema", "baseCulture", "include", "exclude", "layouts", "files",
         "rules", "ignore", "allowLatin", "rtlCultures", "isolationWrappers",
-        "placeholderDialects", "numeralPolicy", "isolationStyle", "baseline",
+        "placeholderDialects", "placeholderDialectOverrides", "numeralPolicy", "isolationStyle", "baseline",
         "failOn", "output",
     };
 
@@ -45,6 +45,11 @@ internal static class ConfigLoader
     private static readonly HashSet<string> FileKeys = new(StringComparer.Ordinal)
     {
         "path", "culture", "resourceSet",
+    };
+
+    private static readonly HashSet<string> DialectOverrideKeys = new(StringComparer.Ordinal)
+    {
+        "path", "dialect",
     };
 
     private static readonly HashSet<string> RuleKeys = new(StringComparer.Ordinal)
@@ -214,6 +219,7 @@ internal static class ConfigLoader
           "rtlCultures": [],
           "isolationWrappers": [],
           "placeholderDialects": ["auto"],
+          // "placeholderDialectOverrides": [ { "path": "legacy/**", "dialect": "icu" } ],
           "numeralPolicy": "mixed",
           "isolationStyle": "isolate",
           "failOn": "error",
@@ -270,6 +276,7 @@ internal static class ConfigLoader
         var rtlCultures = ReadRtlCultures(properties, errors);
         var isolationWrappers = ReadIsolationWrappers(properties, errors);
         var placeholderDialect = ReadPlaceholderDialect(properties, errors);
+        var dialectOverrides = ReadDialectOverrides(properties, errors);
         var numeralPolicy = ReadNumeralPolicy(properties, errors);
         var isolationStyle = ReadIsolationStyle(properties, errors);
         var baselinePath = ReadBaseline(properties, configDirectory, errors);
@@ -297,6 +304,7 @@ internal static class ConfigLoader
             RtlCultures = rtlCultures,
             IsolationWrappers = isolationWrappers,
             PlaceholderDialect = placeholderDialect,
+            DialectOverrides = dialectOverrides,
             NumeralPolicy = numeralPolicy,
             IsolationStyle = isolationStyle,
             BaselinePath = baselinePath,
@@ -780,43 +788,23 @@ internal static class ConfigLoader
         var hasNone = false;
         foreach (var value in values)
         {
-            switch (value.ToLowerInvariant())
+            if (!TryParseDialect(value, out var dialect))
             {
-                case "auto":
+                errors.Add(
+                    $"placeholderDialects: unknown dialect \"{value}\". Use auto, dotnet, icu, printf, i18next, angular, rails, javascript, mustache, or none.");
+                continue;
+            }
+
+            switch (dialect)
+            {
+                case PlaceholderDialect.Auto:
                     hasAuto = true;
                     break;
-                case "braced":
-                case "dotnet":
-                    selected.Add(PlaceholderDialect.DotNet);
-                    break;
-                case "icu":
-                    selected.Add(PlaceholderDialect.Icu);
-                    break;
-                case "printf":
-                    selected.Add(PlaceholderDialect.Printf);
-                    break;
-                case "i18next":
-                    selected.Add(PlaceholderDialect.I18Next);
-                    break;
-                case "angular":
-                    selected.Add(PlaceholderDialect.Angular);
-                    break;
-                case "rails":
-                    selected.Add(PlaceholderDialect.Rails);
-                    break;
-                case "javascript":
-                    selected.Add(PlaceholderDialect.JavaScript);
-                    break;
-                case "mustache":
-                case "handlebars":
-                    selected.Add(PlaceholderDialect.Mustache);
-                    break;
-                case "none":
+                case PlaceholderDialect.None:
                     hasNone = true;
                     break;
                 default:
-                    errors.Add(
-                        $"placeholderDialects: unknown dialect \"{value}\". Use auto, dotnet, icu, printf, i18next, angular, rails, javascript, mustache, or none.");
+                    selected.Add(dialect);
                     break;
             }
         }
@@ -837,6 +825,101 @@ internal static class ConfigLoader
         errors.Add(
             "placeholderDialects must select one dialect, or use auto. A message is never parsed as more than one dialect.");
         return PlaceholderDialect.Auto;
+    }
+
+    private static IReadOnlyList<PlaceholderDialectOverride> ReadDialectOverrides(
+        Dictionary<string, JsonElement> properties,
+        List<string> errors)
+    {
+        if (!properties.TryGetValue("placeholderDialectOverrides", out var element))
+            return Array.Empty<PlaceholderDialectOverride>();
+        if (element.ValueKind != JsonValueKind.Array)
+        {
+            errors.Add("placeholderDialectOverrides must be an array of { path, dialect } objects.");
+            return Array.Empty<PlaceholderDialectOverride>();
+        }
+
+        var overrides = new List<PlaceholderDialectOverride>();
+        var index = 0;
+        foreach (var item in element.EnumerateArray())
+        {
+            var path = $"placeholderDialectOverrides[{index}]";
+            var before = errors.Count;
+            var itemProperties = ReadProperties(item, path, DialectOverrideKeys, errors);
+            var pattern = ReadOptionalString(itemProperties, "path", $"{path}.path", errors);
+            if (!itemProperties.ContainsKey("path"))
+                errors.Add($"{path}.path is required.");
+            else if (pattern is not null)
+                ValidateGlob(pattern, $"{path}.path", errors);
+
+            PlaceholderDialect dialect = PlaceholderDialect.Auto;
+            var hasDialect = false;
+            if (!itemProperties.TryGetValue("dialect", out var dialectElement))
+            {
+                errors.Add($"{path}.dialect is required.");
+            }
+            else
+            {
+                var value = ReadString(dialectElement, $"{path}.dialect", errors);
+                if (value is not null)
+                {
+                    if (TryParseDialect(value, out dialect))
+                        hasDialect = true;
+                    else
+                        errors.Add(
+                            $"{path}.dialect is unknown: \"{value}\". Use auto, dotnet, icu, printf, i18next, angular, rails, javascript, mustache, or none.");
+                }
+            }
+
+            if (errors.Count == before && pattern is not null && hasDialect)
+                overrides.Add(new PlaceholderDialectOverride(GlobPattern.Create(pattern), dialect));
+
+            index++;
+        }
+
+        return overrides;
+    }
+
+    private static bool TryParseDialect(string value, out PlaceholderDialect dialect)
+    {
+        switch (value.ToLowerInvariant())
+        {
+            case "auto":
+                dialect = PlaceholderDialect.Auto;
+                return true;
+            case "braced":
+            case "dotnet":
+                dialect = PlaceholderDialect.DotNet;
+                return true;
+            case "icu":
+                dialect = PlaceholderDialect.Icu;
+                return true;
+            case "printf":
+                dialect = PlaceholderDialect.Printf;
+                return true;
+            case "i18next":
+                dialect = PlaceholderDialect.I18Next;
+                return true;
+            case "angular":
+                dialect = PlaceholderDialect.Angular;
+                return true;
+            case "rails":
+                dialect = PlaceholderDialect.Rails;
+                return true;
+            case "javascript":
+                dialect = PlaceholderDialect.JavaScript;
+                return true;
+            case "mustache":
+            case "handlebars":
+                dialect = PlaceholderDialect.Mustache;
+                return true;
+            case "none":
+                dialect = PlaceholderDialect.None;
+                return true;
+            default:
+                dialect = PlaceholderDialect.Auto;
+                return false;
+        }
     }
 
     private static NumeralPolicy ReadNumeralPolicy(
