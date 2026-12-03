@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.26** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.27** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -88,6 +88,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.24 | `ArabicPunctuation` warns when an ASCII comma, question mark, or semicolon sits next to Arabic letters. Digit grouping and URLs are ignored |
 | 0.7.25 | `StrayDiacritic` warns when a haraka does not follow an Arabic letter. Shadda plus a vowel on the same letter is quiet. Tatweel stays on `Tatweel` |
 | 0.7.26 | `--watch` lints immediately and again after a debounced file change. Ctrl+C stops. The `--output` file is not a trigger |
+| 0.7.27 | `--format lsp` prints one `textDocument/publishDiagnostics` notification per file, with zero-based ranges, so an editor can publish findings without a full language server |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports

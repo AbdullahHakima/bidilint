@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.27] - 2026-12-03
+
+### Added
+
+- `--format lsp` prints one JSON-RPC `textDocument/publishDiagnostics`
+  notification per locale file. Lines and characters are zero-based and the
+  end position is exclusive. A file with no findings is included so an editor
+  can clear stale markers. This is the editor groundwork; it is not a stdio
+  language server.
+
+### Changed
+
+- `output.format` accepts `lsp`.
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **589 tests pass**.
+
 ## [0.7.26] - 2026-12-03
 
 ### Added

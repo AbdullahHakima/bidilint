@@ -181,6 +181,8 @@ public static class Cli
                     JUnitReporter.Write(result, writer, quiet);
                 else if (format == OutputFormat.MsBuild)
                     MsBuildReporter.Write(result, writer, quiet);
+                else if (format == OutputFormat.Lsp)
+                    LspReporter.Write(result, writer, quiet);
                 else
                     Reporter.Print(result, writer, new ReporterOptions(quiet, useColor));
             });
@@ -374,6 +376,7 @@ public static class Cli
         OutputFormat.Sarif => "sarif",
         OutputFormat.JUnit => "junit",
         OutputFormat.MsBuild => "msbuild",
+        OutputFormat.Lsp => "lsp",
         _ => "text",
     };
 
@@ -393,7 +396,7 @@ public static class Cli
         writer.WriteLine();
         writer.WriteLine("  <path>              Folder or file to lint. May be repeated.");
         writer.WriteLine("  --base <culture>    Base culture other cultures are compared against (default: en).");
-        writer.WriteLine("  --format text|json|github|sarif|junit|msbuild");
+        writer.WriteLine("  --format text|json|github|sarif|junit|msbuild|lsp");
         writer.WriteLine("                      Output format. Defaults to text.");
         writer.WriteLine("  --fail-on <level>   error (default), warning, or none.");
         writer.WriteLine("  --strict            Alias for --fail-on warning.");

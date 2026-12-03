@@ -1100,6 +1100,7 @@ internal static class ConfigLoader
                 "sarif" => OutputFormat.Sarif,
                 "junit" => OutputFormat.JUnit,
                 "msbuild" => OutputFormat.MsBuild,
+                "lsp" => OutputFormat.Lsp,
                 null => null,
                 _ => InvalidOutputFormat(value, errors),
             };
@@ -1143,7 +1144,7 @@ internal static class ConfigLoader
 
     private static OutputFormat? InvalidOutputFormat(string value, List<string> errors)
     {
-        errors.Add($"output.format must be text, json, github, sarif, junit, or msbuild; found \"{value}\".");
+        errors.Add($"output.format must be text, json, github, sarif, junit, msbuild, or lsp; found \"{value}\".");
         return null;
     }
 
