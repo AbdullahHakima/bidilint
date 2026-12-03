@@ -50,6 +50,7 @@ skipped.
 | `--fix` | Wrap plain-text unisolated Latin runs in LRI (U+2066) and PDI (U+2069), then re-lint. Markup, placeholders, and existing isolates are left unchanged. |
 | `--diff` | Print a unified diff of those edits and do not write. |
 | `--check` | Exit with code 4 when a safe fix would change a file. |
+| `--output <path>` | Write the report to a file instead of standard output. `-` keeps standard output. The parent directory must already exist. |
 | `--debug` | Print resolved config details and full exception stacks. |
 | `--help`, `--version` | Available without a path. |
 
@@ -453,7 +454,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.20: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.21: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.

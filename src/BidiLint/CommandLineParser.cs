@@ -31,7 +31,8 @@ internal sealed record CliOptions(
     bool UpdateBaseline = false,
     bool Fix = false,
     bool Diff = false,
-    bool Check = false);
+    bool Check = false,
+    string? OutputPath = null);
 
 internal sealed record CliParseResult(
     CliOptions? Options,
@@ -63,6 +64,7 @@ internal static class CommandLineParser
         "--fix",
         "--diff",
         "--check",
+        "--output",
     ];
 
     public static CliParseResult Parse(string[] args)
@@ -89,6 +91,7 @@ internal static class CommandLineParser
         var fix = false;
         var diff = false;
         var check = false;
+        var outputPath = (string?)null;
         var showHelp = false;
         var showVersion = false;
         var endOfOptions = false;
@@ -184,6 +187,19 @@ internal static class CommandLineParser
             if (!endOfOptions && arg == "--check")
             {
                 check = true;
+                continue;
+            }
+
+            if (!endOfOptions && arg == "--output")
+            {
+                if (!TryReadValue(args, ref i, "--output", errors, out var value)) continue;
+                outputPath = value;
+                continue;
+            }
+
+            if (!endOfOptions && arg.StartsWith("--output=", StringComparison.Ordinal))
+            {
+                outputPath = arg["--output=".Length..];
                 continue;
             }
 
@@ -314,6 +330,8 @@ internal static class CommandLineParser
                 errors.Add("--fix and --check cannot be used together.");
             if (diff && check)
                 errors.Add("--diff and --check cannot be used together.");
+            if (outputPath is not null && string.IsNullOrWhiteSpace(outputPath))
+                errors.Add("--output requires a path, or - for standard output.");
 
             if (!CultureTag.TryParse(baseCulture, out var tag))
             {
@@ -352,7 +370,8 @@ internal static class CommandLineParser
                 updateBaseline,
                 fix,
                 diff,
-                check)
+                check,
+                string.IsNullOrWhiteSpace(outputPath) ? null : outputPath)
             : null;
 
         return new CliParseResult(options, showHelp, showVersion, errors);

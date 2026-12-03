@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.7.21] - 2026-12-03
+
+### Added
+
+- `--output <path>` writes the text, JSON, SARIF, GitHub, JUnit, or MSBuild
+  report to a file. `--output -` keeps standard output. `--diff` without
+  `--fix` writes the diff to that file. The parent directory must already
+  exist, and the file is replaced atomically.
+- A report file does not include terminal color.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **575 tests pass**.
+
 ## [0.7.20] - 2026-12-03
 
 ### Added

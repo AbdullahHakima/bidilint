@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.20** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
+> Current release: **0.7.21** (2026-12-03) · Target: **1.0.0** · Last reviewed: 2026-12-03
 
 ---
 
@@ -82,6 +82,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.18 | `--fix`, `--diff`, and `--check` wrap plain-text unisolated Latin runs in LRI..PDI when the source span is exact. Markup, placeholders, existing isolates, and formats without a source map are not edited |
 | 0.7.19 | Locale files are parsed in parallel, at most eight at a time, and merged in path order so diagnostics stay stable. The 100k-entry benchmark remains the CI budget |
 | 0.7.20 | `benchmarks/BidiLint.Benchmarks` times the same 100k-entry shape locally and prints elapsed time and allocated bytes. The CI gate stays the five-second test |
+| 0.7.21 | `--output <path>` writes the report to a file. `-` keeps standard output. A missing parent directory is a usage error |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -529,7 +530,7 @@ independently configurable. Flattened plural-group parity was completed in
       and baseline or ignore suppressions (0.7.7, extended in 0.7.12).
 - [x] GitHub annotations (`::error file=...,line=...,col=...::...`) with
       correct escaping (0.7.6). SARIF remains 0.8.
-- [x] MSBuild and JUnit formatters (0.7.13). `--output <path|->` remains later work.
+- [x] MSBuild and JUnit formatters (0.7.13). `--output <path|->` writes the report to a file or keeps stdout (0.7.21).
 - [ ] Color only on a TTY; honor `NO_COLOR` and `--no-color`; never rely on
       color to convey severity.
 - [ ] Broken-pipe handling so `bidilint ... | head` exits cleanly.
