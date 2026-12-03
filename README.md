@@ -110,6 +110,12 @@ discovery. `bidilint --init` writes a starter config in the working directory;
   "rtlCultures": ["ku-Arab"],
   "isolationWrappers": ["x-bidi", "app-ltr"],
   "placeholderDialects": ["auto"],
+  "placeholderDialectOverrides": [
+    { "path": "emails/**/*.json", "dialect": "icu" }
+  ],
+  "glossary": [
+    { "term": "BidiLint", "match": "exact" }
+  ],
   "numeralPolicy": "mixed",
   "isolationStyle": "isolate",
 
@@ -454,7 +460,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.22: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.23: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -490,10 +496,15 @@ Findings carry `severity`, `code`, `culture`, `key`, `message`, `file`,
 `logical` (the escaped run), `paragraphLevel`, and `levels` (`start`, `length`,
 `level`); `visual` is present when the rule can state the reordered token
 order. Level offsets index the decoded logical run; `logical` escapes invisible
-characters for display. `range` remains the source span.
+characters for display. `range` remains the source span. A fixable finding
+also carries `fix` with `title` and `replacement`. That field is present
+without `--fix`, so an editor can offer the same LRI..PDI wrap the command
+would write.
 
 ## How it works / limitations
 
+- Locale files are parsed in parallel, at most eight at a time, and merged in
+  path order. Two runs of the same tree report diagnostics in the same order.
 - Culture names are validated as known BCP-47 tags. Arbitrary files cannot be
   mistaken for translations, and explicit non-culture files are input errors.
 - File discovery reports unreadable paths and malformed files instead of
@@ -593,11 +604,41 @@ characters for display. `range` remains the source span.
   Security findings can only be waived by a targeted, reasoned `ignore` entry
   that names the rule; they are never written to a baseline.
 
+## Since 0.7.2
+
+The sections above describe the current behavior. This index is everything
+that landed after 0.7.2. Baseline files, gettext `.po`, and Android
+`strings.xml` were already supported; they are in
+[Baselines](#baselines) and [Supported layouts](#supported-layouts).
+
+| Version | What landed |
+| --- | --- |
+| 0.7.3 | `PluralMismatch` checks ICU, Android, and i18next cardinal categories against CLDR 47. i18next `_zero` stays legal. |
+| 0.7.4 | `placeholderDialectOverrides` sets the dialect for one glob. The first match wins. |
+| 0.7.5 | `selectordinal` uses CLDR ordinal categories. English ordinals include `two` and `few`. Arabic ordinals are only `other`. |
+| 0.7.6 | `--format github` prints Actions annotations. |
+| 0.7.7 | `--format sarif` prints SARIF 2.1.0. |
+| 0.7.8 | `MarkupMismatch` and `HtmlUnbalanced`. `<br>` matches `<br/>`. |
+| 0.7.9 | `UntranslatedValue` when a translation copies the source and still contains letters. |
+| 0.7.10 | `WhitespaceDrift` for leading or trailing whitespace, newline count, and repeated spaces. |
+| 0.7.11 | Opt-in `glossary` terms. |
+| 0.7.12 | SARIF records baseline and ignore suppressions, and a replacement when a finding has a fix. |
+| 0.7.13 | `--format junit` and `--format msbuild`. |
+| 0.7.14 | XLIFF 1.2 and 2.0. A missing `<target>` is `MissingKey`. |
+| 0.7.15 | Composite GitHub Action and a pre-commit hook. |
+| 0.7.16 | Apple String Catalogs (`.xcstrings`), including plural variations. |
+| 0.7.17 | YAML locale maps. Multiline scalars, lists, anchors, and tabs are `MalformedFile`. |
+| 0.7.18 | `--fix`, `--diff`, and `--check` wrap a plain-text Latin run in LRI..PDI. |
+| 0.7.19 | Locale files are parsed in parallel, at most eight at a time, and merged in path order. |
+| 0.7.20 | `benchmarks/BidiLint.Benchmarks` times the 100,000-entry shape locally. |
+| 0.7.21 | `--output <path>` writes the report to a file. `-` keeps standard output. |
+| 0.7.22 | GitLab CI and Azure Pipelines recipes in `docs/ci`. |
+| 0.7.23 | This index, plus the config sample for glossary terms and dialect overrides. |
+
 ## Roadmap
 
-The detailed plan from the current 0.7 foundation to a production-ready 1.0 -
-per-path dialects, ordinal plural categories, SARIF, safe auto-fix, and release
-gates - lives in [ROADMAP.md](ROADMAP.md).
+What is still open on the way to 1.0, including an HTML `<bdi>` auto-fix and
+the release gates, is in [ROADMAP.md](ROADMAP.md).
 
 ## CI
 
@@ -636,7 +677,13 @@ dotnet build BidiLint.sln
 dotnet test  BidiLint.sln
 dotnet format BidiLint.sln --verify-no-changes
 dotnet pack  src/BidiLint/BidiLint.csproj -c Release
+dotnet run -c Release --project benchmarks/BidiLint.Benchmarks -- --sets 2 --entries 2
 ```
+
+The benchmarks project times discovery, parsing, and linting. The default
+arguments are the 100,000-entry shape. `--budget-ms` exits 1 when the timed
+section is slower than the limit. The five-second CI gate remains the test
+in `tests/BidiLint.Tests/BenchmarkTests.cs`.
 
 CI runs build, tests, formatting, packaging, docs/schema synchronization tests,
 the Unicode conformance suite, the RTL corpus golden outputs, the 100k-entry
