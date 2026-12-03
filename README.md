@@ -161,6 +161,7 @@ Configurable rules:
 | `ExtraKey` | warning |
 | `EmptyValue` | warning |
 | `UntranslatedValue` | warning |
+| `WhitespaceDrift` | warning |
 | `PlaceholderMismatch` | error |
 | `PlaceholderSyntax` | error |
 | `PlaceholderType` | error |
@@ -350,6 +351,7 @@ Compared against the base culture:
 | `ExtraKey` | warning | A key here does not exist in the base file (dead text) |
 | `EmptyValue` | warning | The value is empty or whitespace |
 | `UntranslatedValue` | warning | The value is identical to the base and contains letters |
+| `WhitespaceDrift` | warning | Leading or trailing whitespace, newline count, or repeated spaces differ from the base |
 
 File integrity:
 
@@ -442,7 +444,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.9: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.10: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -485,6 +487,9 @@ characters for display. `range` remains the source span.
   Values are resolved as one paragraph; multi-paragraph splitting and
   line-level UI context are not modeled yet, and no CSS computed direction or
   runtime DOM is available.
+- `WhitespaceDrift` compares leading whitespace, trailing whitespace, the
+  number of newlines, and whether a run of repeated spaces is present. Empty
+  values stay on `EmptyValue`.
 - `UntranslatedValue` warns when a translation is identical to the base and
   contains letters. `{0}` and other values with no letters are ignored.
   `rules.UntranslatedValue.allow` lists whole values that may stay in the

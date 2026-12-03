@@ -170,6 +170,26 @@ public static class Linter
                     }));
             }
 
+            if (WhitespaceDriftRule.Find(baseEntry.Value, entry.Value, baseSet.Culture) is { } drift)
+            {
+                result.Diagnostics.Add(new Diagnostic(
+                    DiagnosticCodes.WhitespaceDrift,
+                    DiagnosticSeverity.Warning,
+                    drift.Message,
+                    entry.Document.FilePath,
+                    MapSpan(entry, drift.Start, drift.Length),
+                    set.Culture,
+                    key,
+                    new[]
+                    {
+                        new RelatedDiagnostic(
+                            "Base value.",
+                            baseEntry.Document.FilePath,
+                            baseEntry.Span,
+                            key),
+                    }));
+            }
+
             if (MarkupAnalyzer.FindMismatch(baseEntry.Value, entry.Value, baseSet.Culture) is { } markup)
             {
                 result.Diagnostics.Add(new Diagnostic(
