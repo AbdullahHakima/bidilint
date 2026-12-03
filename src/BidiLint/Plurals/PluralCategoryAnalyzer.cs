@@ -2,10 +2,10 @@ namespace BidiLint;
 
 internal readonly record struct PluralCategoryFinding(string Message, int Start, int Length);
 
-// Reports cardinal categories a culture does not use. ICU explicit values
-// such as =0 are exact matches, not categories. i18next _zero is allowed on
-// JSON suffix keys because i18next selects it when count is 0. selectordinal
-// and gettext numeric forms are left for a later slice.
+// Reports cardinal and ordinal categories a culture does not use. ICU explicit
+// values such as =0 are exact matches, not categories. i18next _zero is
+// allowed on JSON suffix keys because i18next selects it when count is 0.
+// Gettext numeric forms are not categories.
 internal static class PluralCategoryAnalyzer
 {
     private static readonly IReadOnlyList<PluralCategoryFinding> None =
@@ -47,17 +47,13 @@ internal static class PluralCategoryAnalyzer
 
             foreach (var branch in token.Branches)
             {
-                if (token.ArgumentKind == PlaceholderArgumentKind.Plural &&
-                    branch.Selector.Length > 0 &&
+                if (branch.Selector.Length > 0 &&
                     !IsExplicitValue(branch.Selector) &&
-                    !CldrCardinalCategories.IsAllowed(culture, branch.Selector))
+                    !IsAllowed(culture, token.ArgumentKind, branch.Selector, out var message))
                 {
                     findings ??= new List<PluralCategoryFinding>();
                     findings.Add(new PluralCategoryFinding(
-                        CldrCardinalCategories.Describe(
-                            culture,
-                            branch.Selector,
-                            "ICU plural category"),
+                        message,
                         branch.SelectorStart,
                         branch.Selector.Length));
                 }
@@ -65,6 +61,30 @@ internal static class PluralCategoryAnalyzer
                 Walk(culture, branch.Tokens, ref findings);
             }
         }
+    }
+
+    private static bool IsAllowed(
+        string culture,
+        PlaceholderArgumentKind kind,
+        string selector,
+        out string message)
+    {
+        message = "";
+        if (kind == PlaceholderArgumentKind.Plural)
+        {
+            if (CldrCardinalCategories.IsAllowed(culture, selector)) return true;
+            message = CldrCardinalCategories.Describe(culture, selector, "ICU plural category");
+            return false;
+        }
+
+        if (kind == PlaceholderArgumentKind.SelectOrdinal)
+        {
+            if (CldrOrdinalCategories.IsAllowed(culture, selector)) return true;
+            message = CldrOrdinalCategories.Describe(culture, selector, "ICU ordinal category");
+            return false;
+        }
+
+        return true;
     }
 
     // i18next uses _zero for count === 0 even when the language has no zero

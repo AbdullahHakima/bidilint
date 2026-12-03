@@ -88,6 +88,12 @@ and the five-app run are the real dropped printf arguments above. Generic JSON
 arrays and Android `<string-array>` remain indexed lists and still report extra
 items. Regression coverage is `tests/BidiLint.Tests/PluralGroupTests.cs`.
 
+### 0.7.5: ordinal categories
+
+ICU `selectordinal` now uses CLDR 47 ordinal categories. The checked-in corpus
+has no ordinal messages, and the Nextcloud trees were not re-measured.
+Regression coverage is `tests/BidiLint.Tests/OrdinalCategoryTests.cs`.
+
 ### 0.7.4: per-path placeholder dialects
 
 `placeholderDialectOverrides` does not change the checked-in corpus or the

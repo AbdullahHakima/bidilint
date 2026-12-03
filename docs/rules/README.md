@@ -207,7 +207,7 @@ Suppress with an `ignore` entry, or change the severity under `rules.Placeholder
 
 **Plural category mismatch** · error · plural · since 0.7.3
 
-A named cardinal plural category is not one CLDR 47 assigns to this culture. ICU plural keywords and Android quantity values are checked. An explicit ICU value such as =0 is not a category. i18next _zero is allowed because i18next uses it for a count of 0. selectordinal keywords and gettext numeric forms are not checked.
+A named plural category is not one CLDR 47 assigns to this culture. Cardinal keywords cover ICU plural, Android quantity, and i18next suffixes. Ordinal keywords cover ICU selectordinal. An explicit ICU value such as =0 is not a category. i18next _zero is allowed because i18next uses it for a count of 0. Gettext numeric forms are not checked.
 
 Suppress with an `ignore` entry, or change the severity under `rules.PluralMismatch`.
 
