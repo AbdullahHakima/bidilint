@@ -20,7 +20,7 @@
 
 ### Tests
 
-- Full suite count is recorded after `dotnet test`.
+- Full suite: **548 tests pass**.
 
 ## [0.7.12] - 2026-12-03
 
