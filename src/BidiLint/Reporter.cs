@@ -228,6 +228,7 @@ public static class Reporter
         LocaleFormat.AppleStrings => "apple-strings",
         LocaleFormat.Po => "po",
         LocaleFormat.Xliff => "xliff",
+        LocaleFormat.Xcstrings => "xcstrings",
         _ => "unknown",
     };
 
