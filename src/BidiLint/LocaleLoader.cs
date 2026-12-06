@@ -8,6 +8,7 @@ public static class LocaleLoader
     private static readonly ILocaleAdapter[] Adapters =
     [
         new YamlAdapter(),
+        new PropertiesAdapter(),
         new XcstringsAdapter(),
         new XliffAdapter(),
         new AndroidAdapter(),
@@ -172,6 +173,7 @@ public static class LocaleLoader
                 ".xlf" or ".xliff" => new XliffAdapter().Load(identity, diagnostics),
                 ".xcstrings" => new XcstringsAdapter().Load(identity, diagnostics),
                 ".yml" or ".yaml" => new YamlAdapter().Load(identity, diagnostics),
+                ".properties" => new PropertiesAdapter().Load(identity, diagnostics),
                 _ => null,
             };
         }
@@ -214,6 +216,7 @@ public static class LocaleLoader
             ".xlf" or ".xliff" => LocaleFormat.Xliff,
             ".xcstrings" => LocaleFormat.Xcstrings,
             ".yml" or ".yaml" => LocaleFormat.Yaml,
+            ".properties" => LocaleFormat.Properties,
             _ => LocaleFormat.Json,
         };
 
