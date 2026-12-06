@@ -579,9 +579,14 @@ public static class Linter
                     markup));
             }
 
-            findings.AddRange(ArabicPunctuationAnalyzer.Analyze(entry.Value, content));
-            if (needsDiacritics)
-                findings.AddRange(StrayDiacriticAnalyzer.Analyze(entry.Value, content));
+            // English files quote Arabic words and show harakat as examples.
+            // Those are not translation defects, so both checks stay on RTL cultures.
+            if (rtlCulture)
+            {
+                findings.AddRange(ArabicPunctuationAnalyzer.Analyze(entry.Value, content));
+                if (needsDiacritics)
+                    findings.AddRange(StrayDiacriticAnalyzer.Analyze(entry.Value, content));
+            }
 
             if (needsNormalization)
                 findings.AddRange(NormalizationAnalyzer.Analyze(entry.Value, content));

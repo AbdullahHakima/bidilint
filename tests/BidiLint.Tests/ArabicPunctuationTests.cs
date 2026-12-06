@@ -45,6 +45,20 @@ public class ArabicPunctuationTests
     }
 
     [Fact]
+    public void EnglishFile_CanQuoteArabicWithoutAFinding()
+    {
+        using var workspace = new TestWorkspace();
+        workspace.Write("en.json", """{ "note": "The word مرحبا, means hello?" }""");
+        workspace.Write("ar.json", """{ "note": "ملاحظة" }""");
+
+        var result = workspace.Lint();
+
+        Assert.DoesNotContain(
+            result.Diagnostics,
+            diagnostic => diagnostic.Code == DiagnosticCodes.ArabicPunctuation && diagnostic.Culture == "en");
+    }
+
+    [Fact]
     public void ArabicPunctuation_CanBeTurnedOff()
     {
         using var workspace = new TestWorkspace();

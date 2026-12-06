@@ -465,7 +465,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.27: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.28: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -643,6 +643,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.25 | `StrayDiacritic` flags a haraka that does not follow an Arabic letter. Tatweel stays on `Tatweel`. |
 | 0.7.26 | `--watch` re-lints when a file under the path changes. |
 | 0.7.27 | `--format lsp` prints `textDocument/publishDiagnostics` notifications an editor can publish. |
+| 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` run only for right-to-left cultures, so an English note can quote Arabic or show a haraka. |
 
 ## Roadmap
 

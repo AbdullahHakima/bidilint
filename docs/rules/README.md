@@ -46,7 +46,7 @@ This file is generated from `RuleCatalog` and checked by a test.
 
 **Arabic punctuation** · warning · arabic · since 0.7.24
 
-An ASCII comma, question mark, or semicolon sits next to Arabic letters. Use the Arabic comma (U+060C), question mark (U+061F), or semicolon (U+061B). Commas between digits, and punctuation inside a URL or a placeholder, are ignored.
+An ASCII comma, question mark, or semicolon sits next to Arabic letters in a right-to-left culture. Use the Arabic comma (U+060C), question mark (U+061F), or semicolon (U+061B). Commas between digits, punctuation inside a URL or a placeholder, and the same marks in an English file are ignored.
 
 Suppress with an `ignore` entry, or change the severity under `rules.ArabicPunctuation`.
 
@@ -278,7 +278,7 @@ This is a load, format, or configuration diagnostic. It cannot be suppressed or 
 
 **Stray Arabic diacritic** · warning · arabic · since 0.7.25
 
-An Arabic diacritic (U+064B through U+065F, or the superscript alef U+0670) does not follow an Arabic letter. Shadda plus another haraka on the same letter is normal. Tatweel stays on Tatweel.
+An Arabic diacritic (U+064B through U+065F, or the superscript alef U+0670) in a right-to-left culture does not follow an Arabic letter. Shadda plus another haraka on the same letter is normal. An English note that shows a haraka is ignored. Tatweel stays on Tatweel.
 
 Suppress with an `ignore` entry, or change the severity under `rules.StrayDiacritic`.
 
