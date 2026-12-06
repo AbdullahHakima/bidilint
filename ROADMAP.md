@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.29** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
+> Current release: **0.7.30** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
 
 ---
 
@@ -91,6 +91,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.27 | `--format lsp` prints one `textDocument/publishDiagnostics` notification per file, with zero-based ranges, so an editor can publish findings without a full language server |
 | 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` stay on right-to-left cultures. A cross-format test locks rule ids and severities |
 | 0.7.29 | A closed stdout, as in `bidilint . \| head`, exits 0 instead of an internal error |
+| 0.7.30 | Text output shows a clipped source line and a caret under the finding. Long lines keep a window around the span |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -527,9 +528,9 @@ independently configurable. Flattened plural-group parity was completed in
 
 **Theme:** make findings impossible to ignore and trivial to route.
 
-- [ ] Text formatter: relative `path:line:column`, severity, code, key,
-      message, base/target snippet, caret span, and help URL. Escape invisible
-      characters as `\u{...}` so the terminal cannot reorder the evidence.
+- [x] Text formatter shows a clipped source line and a caret under the span
+      (0.7.30). Help URLs in the text report remain later. Invisible characters
+      in the message stay escaped.
 - [ ] Stable JSON schema v1. Keep 0.2 fields and add `schemaVersion`, tool and
       Unicode versions, files with format and culture, findings with range,
       related locations, fix, suppression/baseline state, and summary counts

@@ -25,6 +25,7 @@ public static class Reporter
             writer.WriteLine(
                 $"{location}  {SeverityText(diagnostic.Severity, options.Color)}  {diagnostic.Code}{key}");
             writer.WriteLine($"  {diagnostic.Message}");
+            WriteFrame(writer, result, diagnostic);
 
             if (diagnostic.Bidi is { } bidi)
             {
@@ -187,6 +188,48 @@ public static class Reporter
             : new JsonRange(
                 new JsonPosition(span.Value.Start.Line, span.Value.Start.Column),
                 new JsonPosition(span.Value.End.Line, span.Value.End.Column));
+
+    private static void WriteFrame(TextWriter writer, LintResult result, Diagnostic diagnostic)
+    {
+        if (diagnostic.Span is not { } span || diagnostic.FilePath is null) return;
+
+        LocaleDocument? document = null;
+        foreach (var candidate in result.Documents)
+        {
+            if (!string.Equals(candidate.FilePath, diagnostic.FilePath, StringComparison.Ordinal))
+                continue;
+            document = candidate;
+            break;
+        }
+
+        if (document is null) return;
+        var line = document.Source.GetLine(span.Start.Line);
+        if (line.Length == 0) return;
+
+        const int window = 72;
+        var start = Math.Clamp(span.Start.Column - 1, 0, line.Length);
+        var end = span.End.Line == span.Start.Line
+            ? Math.Clamp(span.End.Column - 1, start, line.Length)
+            : Math.Min(line.Length, start + 1);
+        if (end <= start) end = Math.Min(line.Length, start + 1);
+
+        var windowStart = Math.Max(0, start - 16);
+        var windowEnd = Math.Min(line.Length, Math.Max(windowStart + window, end));
+        if (windowEnd - windowStart > window)
+            windowEnd = windowStart + window;
+        if (start >= windowEnd)
+        {
+            windowStart = Math.Max(0, start - 16);
+            windowEnd = Math.Min(line.Length, windowStart + window);
+        }
+
+        var prefix = windowStart > 0 ? "…" : "";
+        var suffix = windowEnd < line.Length ? "…" : "";
+        var caretAt = prefix.Length + start - windowStart;
+        var marks = Math.Max(1, Math.Min(end, windowEnd) - start);
+        writer.WriteLine("  " + prefix + line[windowStart..windowEnd] + suffix);
+        writer.WriteLine("  " + new string(' ', caretAt) + new string('^', marks));
+    }
 
     private static string FormatLocation(string path, SourceSpan? span) =>
         span is null

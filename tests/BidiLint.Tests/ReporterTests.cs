@@ -150,6 +150,8 @@ public class ReporterTests
             var text = writer.ToString();
 
             Assert.Contains("ar.json:1:6", text, StringComparison.Ordinal);
+            Assert.Contains("{\"a\":\"x\"}", text, StringComparison.Ordinal);
+            Assert.Contains("     ^^^", text, StringComparison.Ordinal);
             Assert.Contains("warning", text, StringComparison.Ordinal);
             Assert.Contains("EmptyValue", text, StringComparison.Ordinal);
             Assert.Contains(ToolInfo.Version, text, StringComparison.Ordinal);
