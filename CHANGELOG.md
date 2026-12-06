@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.35] - 2026-12-06
+
+### Added
+
+- Fluent `.ftl` files. `locales/en/app.ftl`, `en.ftl`, and `main.ar.ftl` are
+  recognized. Messages and terms are keys. An attribute `.tooltip` becomes
+  `id.tooltip`.
+- Select variants become `id[one]`, `id[other]`, and the other variant names.
+  A select with no variants is `MalformedFile`.
+- `{ $name }` is rewritten to `{name}` before placeholder comparison. A `#`
+  comment at column 0 is ignored.
+
+### Changed
+
+- No bidi rule behavior changed.
+
+### Tests
+
+- Full suite: **607 tests pass**.
+
 ## [0.7.34] - 2026-12-06
 
 ### Added

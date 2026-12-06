@@ -284,6 +284,7 @@ public static class Reporter
         LocaleFormat.Yaml => "yaml",
         LocaleFormat.Properties => "properties",
         LocaleFormat.QtTs => "qt-ts",
+        LocaleFormat.Fluent => "fluent",
         _ => "unknown",
     };
 

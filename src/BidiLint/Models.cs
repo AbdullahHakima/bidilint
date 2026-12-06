@@ -13,6 +13,7 @@ public enum LocaleFormat
     Yaml,
     Properties,
     QtTs,
+    Fluent,
 }
 
 // One parsed file. Entries keep their source span so diagnostics can point at
