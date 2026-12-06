@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.29] - 2026-12-06
+
+### Fixed
+
+- Closing stdout, as in `bidilint . | head`, exits 0. The message is a broken
+  pipe, not an internal error. Other IO failures still exit 5.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **594 tests pass**.
+
 ## [0.7.28] - 2026-12-06
 
 ### Fixed

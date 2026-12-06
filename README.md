@@ -66,6 +66,8 @@ Exit codes:
 | `4` | Findings at or above the configured threshold, or above `--max-warnings` |
 | `5` | Internal error |
 
+A closed stdout, as in `bidilint . | head`, exits `0`. The consumer already has the lines it asked for.
+
 ## Configuration
 
 BidiLint discovers `bidilint.json` by walking upward from each target path.
@@ -465,7 +467,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.28: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.29: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -644,6 +646,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.26 | `--watch` re-lints when a file under the path changes. |
 | 0.7.27 | `--format lsp` prints `textDocument/publishDiagnostics` notifications an editor can publish. |
 | 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` run only for right-to-left cultures, so an English note can quote Arabic or show a haraka. |
+| 0.7.29 | A closed stdout (`bidilint . \| head`) exits 0 instead of an internal error. |
 
 ## Roadmap
 

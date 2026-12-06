@@ -211,6 +211,12 @@ public static class Cli
             PrintErrors(stderr, ex.Errors);
             return ExitCodes.Usage;
         }
+        catch (Exception ex) when (IsBrokenPipe(ex))
+        {
+            // The consumer closed stdout, as in `bidilint . | head`. The lint
+            // already ran; exiting 0 avoids a failure from a closed pipe.
+            return ExitCodes.Ok;
+        }
         catch (Exception ex)
         {
             if (options.Debug)
@@ -219,6 +225,22 @@ public static class Cli
                 stderr.WriteLine($"BidiLint failed: {ex.Message}");
             return ExitCodes.InternalError;
         }
+    }
+
+    internal static bool IsBrokenPipe(Exception exception)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is not IOException) continue;
+            if (current.Message.Contains("Broken pipe", StringComparison.OrdinalIgnoreCase) ||
+                current.Message.Contains("pipe has been ended", StringComparison.OrdinalIgnoreCase) ||
+                current.Message.Contains("Pipe is broken", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static int Watch(
