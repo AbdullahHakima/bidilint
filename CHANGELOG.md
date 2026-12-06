@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.34] - 2026-12-06
+
+### Added
+
+- Qt Linguist `.ts` files. `sourcelanguage` and `language` are the two cultures
+  in one resource set. The key is `context/source`, or `context/id` when a
+  message id is set.
+- `numerusform` entries become `key[0]`, `key[1]`, and so on. `obsolete` and
+  `vanished` messages are skipped.
+- A `.ts` file that does not start with a `<TS` document is ignored, so
+  TypeScript sources are not reported as malformed locale files.
+
+### Changed
+
+- No bidi rule behavior changed.
+
+### Tests
+
+- Full suite: **604 tests pass**.
+
 ## [0.7.33] - 2026-12-06
 
 ### Added
