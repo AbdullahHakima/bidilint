@@ -10,6 +10,7 @@ public static class LocaleLoader
         new YamlAdapter(),
         new PropertiesAdapter(),
         new QtTsAdapter(),
+        new FluentAdapter(),
         new XcstringsAdapter(),
         new XliffAdapter(),
         new AndroidAdapter(),
@@ -176,6 +177,7 @@ public static class LocaleLoader
                 ".yml" or ".yaml" => new YamlAdapter().Load(identity, diagnostics),
                 ".properties" => new PropertiesAdapter().Load(identity, diagnostics),
                 ".ts" => new QtTsAdapter().Load(identity, diagnostics),
+                ".ftl" => new FluentAdapter().Load(identity, diagnostics),
                 _ => null,
             };
         }
@@ -220,6 +222,7 @@ public static class LocaleLoader
             ".yml" or ".yaml" => LocaleFormat.Yaml,
             ".properties" => LocaleFormat.Properties,
             ".ts" => LocaleFormat.QtTs,
+            ".ftl" => LocaleFormat.Fluent,
             _ => LocaleFormat.Json,
         };
 

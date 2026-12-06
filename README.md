@@ -300,6 +300,7 @@ compared against its own base.
 | **YAML** | `en.yml`, `ar.yaml`, `locales/en/app.yaml`. Nested maps flatten to dotted keys. Plain, single-quoted, and double-quoted scalars are read. Multiline scalars, lists, flow collections, anchors, and tabs are a `MalformedFile` instead of a guess. |
 | **Java .properties** | `messages.properties` is the base culture. `messages_ar.properties` and `messages_ar_EG.properties` are suffixed bundles in the same resource set. `#` comments and `\` continuations are read. `\u` escapes are decoded. The file is UTF-8. |
 | **Qt .ts** | A `<TS sourcelanguage="en" language="ar">` file is both cultures. `context/source` is the key, or `context/id` when the message has an id. `numerusform` entries become `key[0]`, `key[1]`. `obsolete` and `vanished` messages are skipped. A `.ts` file that is not a `<TS>` document, such as TypeScript, is ignored. |
+| **Fluent .ftl** | `locales/en/app.ftl`, `en.ftl`, or `main.ar.ftl`. Messages and terms are keys. `.attribute` becomes `id.attribute`. Select variants become `id[variant]`. `{ $name }` is compared as `{name}`. A `#` comment at column 0 is ignored. |
 
 A resource set is the relative path with the culture segment removed:
 `locales/en/translation.json` and `locales/ar/translation.json` both belong to
@@ -489,7 +490,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
                    ^^
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.34: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.35: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -674,6 +675,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.32 | `bidilint explain <rule>` prints a rule's severity, baseline eligibility, and description. |
 | 0.7.33 | Java `.properties` bundles: `messages.properties` is the base, and `messages_ar.properties` is a suffixed culture. |
 | 0.7.34 | Qt Linguist `.ts` files compare `sourcelanguage` and `language` in one document. TypeScript files are ignored. |
+| 0.7.35 | Fluent `.ftl` messages, attributes, and select variants. `{ $name }` is compared as `{name}`. |
 
 ## Roadmap
 

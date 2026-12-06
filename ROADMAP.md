@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.34** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
+> Current release: **0.7.35** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
 
 ---
 
@@ -96,6 +96,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.32 | `bidilint explain` lists rules, and `bidilint explain <rule>` prints one catalog entry |
 | 0.7.33 | Java `.properties` resource bundles. The unsuffixed file is the base culture. `_ar` and `_ar_EG` suffixes select the culture |
 | 0.7.34 | Qt Linguist `.ts` compares source and translation in one file. Numerus forms are indexed. Non-TS `.ts` files are ignored |
+| 0.7.35 | Fluent `.ftl` messages, attributes, and select variants. Placeables `{ $name }` are compared as `{name}` |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
