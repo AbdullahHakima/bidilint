@@ -1,0 +1,44 @@
+# Sample GitHub code scanning upload. Copy this file to
+# .github/workflows/bidilint-sarif.yml in the repository you want to scan.
+# It is not a workflow of this repository: files under docs/ci are not run.
+
+name: BidiLint SARIF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  bidilint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Lint
+        id: lint
+        run: |
+          set +e
+          dotnet tool install --global BidiLint
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          bidilint . --format sarif --fail-on error --output bidilint.sarif
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: bidilint.sarif
+
+      - name: Exit with the lint status
+        if: always()
+        run: exit "${{ steps.lint.outputs.code }}"

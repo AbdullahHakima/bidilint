@@ -483,7 +483,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
                    ^^
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.30: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.31: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -664,6 +664,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` run only for right-to-left cultures, so an English note can quote Arabic or show a haraka. |
 | 0.7.29 | A closed stdout (`bidilint . \| head`) exits 0 instead of an internal error. |
 | 0.7.30 | Text output shows a clipped source line and a caret under the finding. |
+| 0.7.31 | A sample GitHub workflow uploads a SARIF report to code scanning. |
 
 ## Roadmap
 
@@ -688,6 +689,11 @@ The same install-and-run shape is in the [GitLab CI](docs/ci/gitlab-ci.yml)
 recipe, which publishes a JUnit report, and the
 [Azure Pipelines](docs/ci/azure-pipelines.yml) recipe, which prints MSBuild
 diagnostics. Copy the job into the repository you want to lint.
+
+[docs/ci/github-sarif.yml](docs/ci/github-sarif.yml) is a code scanning
+upload. Copy it to `.github/workflows/` so findings show up in GitHub code
+scanning. The upload runs even when lint fails, and the job then exits with
+the lint status.
 
 A pre-commit hook is in [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml).
 Install the `bidilint` tool on `PATH`, then add:
