@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "tool": "BidiLint",
-  "version": "0.7.29",
+  "version": "0.7.30",
   "unicodeVersion": "17.0.0",
   "baseCulture": "en",
   "files": [

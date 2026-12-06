@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.7.30] - 2026-12-06
+
+### Added
+
+- Text output prints the source line under each spanned finding and a caret
+  under the span. Lines longer than 72 characters are clipped around the
+  span, with an ellipsis when either side is cut. Findings without a span,
+  including some `MissingKey` results, stay as they were.
+
+### Changed
+
+- No rule behavior changed. JSON, SARIF, and the other machine formats are
+  unchanged.
+
+### Tests
+
+- Full suite: **594 tests pass**.
+
 ## [0.7.29] - 2026-12-06
 
 ### Fixed

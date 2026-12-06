@@ -448,26 +448,42 @@ samples/storefront/ar.json  error    MissingKey  checkout.payNow
   Base value. samples/storefront/en.json:1:82
 samples/storefront/ar.json:1:75  warning  EmptyValue  footer.note
   Value is empty or whitespace.
+  …footer":{"note":""},"nav":{"home":"الرئيسية"},"offer":{"old":"عرض قديم"}…
+                   ^^
 samples/storefront/ar.json:1:114  warning  ExtraKey  offer.old
   Key does not exist in en; it may be dead text.
+  …يسية"},"offer":{"old":"عرض قديم"},"products":{"count":"عدد المنتجات ٥ و …
+                   ^^^^^^
 samples/storefront/ar.json:1:152  error    PlaceholderMismatch  products.count
   Placeholders differ from en: expected [{0}], found [].
+  …ducts":{"count":"عدد المنتجات ٥ و 12 منتج","discount":"وفّر {0}% لفترة م…
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
   Base value. samples/storefront/en.json:1:185
 samples/storefront/ar.json:1:166  warning  MixedNumerals  products.count
   Found Western digits (0-9) and Arabic-Indic digits (٠-٩) in one string; pick one numeral system per string.
+  …":"عدد المنتجات ٥ و 12 منتج","discount":"وفّر {0}% لفترة محدودة"},"promo…
+                   ^^^^^^
 samples/storefront/ar.json:1:190  error    PlaceholderMismatch  products.discount
   Placeholders differ from en: expected [{0}, {1}], found [{0}].
+  …نتج","discount":"وفّر {0}% لفترة محدودة"},"promo":{"broken":"جرّب ⁦CqrsL…
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
   Base value. samples/storefront/en.json:1:225
 samples/storefront/ar.json:1:240  error    UnbalancedIsolates  promo.broken
   Unclosed LRI (U+2066); it runs to the end of the value. Add a matching PDI (U+2069) after the isolated text.
+  …{"broken":"جرّب ⁦CqrsLens الجديد","isolated":"الإصدار الجديد من ⁦.NET Co…
+                   ^
 samples/storefront/ar.json:1:345  warning  UnisolatedLatin  skills.stack
   Latin run "ASP.NET Core" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
+  …:"مبني باستخدام ASP.NET Core و C# الحديثة"}}
+                   ^^^^^^^^^^^^
   logical: "ASP.NET Core"; paragraph level 1 (RTL), run level 2 (LTR) for 12 code units
 samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
   Latin run "C#" is not isolated from the surrounding RTL text (resolved level 2). Wrap it in LRI/FSI..PDI, <bdi>, <code>, or dir="ltr".
+  … ASP.NET Core و C# الحديثة"}}
+                   ^^
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.29: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.30: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -647,6 +663,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.27 | `--format lsp` prints `textDocument/publishDiagnostics` notifications an editor can publish. |
 | 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` run only for right-to-left cultures, so an English note can quote Arabic or show a haraka. |
 | 0.7.29 | A closed stdout (`bidilint . \| head`) exits 0 instead of an internal error. |
+| 0.7.30 | Text output shows a clipped source line and a caret under the finding. |
 
 ## Roadmap
 
