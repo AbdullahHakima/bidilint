@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.32] - 2026-12-06
+
+### Added
+
+- `bidilint explain` lists every rule code, its default severity, and its
+  title. `bidilint explain <rule>` prints the catalog entry: severity,
+  category, since version, whether it is fixable, whether a baseline can
+  accept it, and the description.
+- An unknown code exits 1 and suggests the nearest rule.
+
+### Changed
+
+- No rule behavior changed. Flutter ARB, i18next plural suffixes, and ICU
+  select/plural comparison were already supported.
+
+### Tests
+
+- Full suite: **598 tests pass**.
+
 ## [0.7.31] - 2026-12-06
 
 ### Added

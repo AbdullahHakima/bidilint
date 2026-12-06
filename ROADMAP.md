@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.31** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
+> Current release: **0.7.32** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
 
 ---
 
@@ -93,6 +93,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.29 | A closed stdout, as in `bidilint . \| head`, exits 0 instead of an internal error |
 | 0.7.30 | Text output shows a clipped source line and a caret under the finding. Long lines keep a window around the span |
 | 0.7.31 | `docs/ci/github-sarif.yml` uploads a SARIF report to GitHub code scanning and then exits with the lint status |
+| 0.7.32 | `bidilint explain` lists rules, and `bidilint explain <rule>` prints one catalog entry |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports

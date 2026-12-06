@@ -34,7 +34,9 @@ internal sealed record CliOptions(
     bool Diff = false,
     bool Check = false,
     string? OutputPath = null,
-    bool Watch = false);
+    bool Watch = false,
+    bool Explain = false,
+    string? ExplainRule = null);
 
 internal sealed record CliParseResult(
     CliOptions? Options,
@@ -72,6 +74,9 @@ internal static class CommandLineParser
 
     public static CliParseResult Parse(string[] args)
     {
+        if (args.Length > 0 && string.Equals(args[0], "explain", StringComparison.Ordinal))
+            return ParseExplain(args);
+
         var paths = new List<string>();
         var errors = new List<string>();
         var baseCulture = "en";
@@ -386,6 +391,37 @@ internal static class CommandLineParser
             : null;
 
         return new CliParseResult(options, showHelp, showVersion, errors);
+    }
+
+    private static CliParseResult ParseExplain(string[] args)
+    {
+        if (args.Length > 2)
+        {
+            return new CliParseResult(
+                null,
+                false,
+                false,
+                ["explain accepts at most one rule code."]);
+        }
+
+        var rule = args.Length == 2 ? args[1] : null;
+        if (rule is not null && string.IsNullOrWhiteSpace(rule))
+        {
+            return new CliParseResult(
+                null,
+                false,
+                false,
+                ["explain requires a rule code when an argument is present."]);
+        }
+
+        var options = new CliOptions(
+            Array.Empty<string>(),
+            "en",
+            OutputFormat.Text,
+            false,
+            Explain: true,
+            ExplainRule: rule);
+        return new CliParseResult(options, false, false, Array.Empty<string>());
     }
 
     private static bool TryReadValue(
