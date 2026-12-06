@@ -26,7 +26,11 @@ BidiLint targets .NET 8. Install the .NET 8 SDK or runtime first.
 ```bash
 bidilint <path> [<path>...] [options]
 bidilint --init [--config <file>]
+bidilint explain [<rule>]
 ```
+
+`explain` with no rule lists every code. `explain UnisolatedLatin` prints that
+rule's default severity, whether it can be baselined, and its description.
 
 A path may be a folder or a single locale file. Folders are searched
 recursively; `bin`, `obj`, `node_modules`, and similar generated folders are
@@ -483,7 +487,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
                    ^^
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.31: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.32: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -665,6 +669,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.29 | A closed stdout (`bidilint . \| head`) exits 0 instead of an internal error. |
 | 0.7.30 | Text output shows a clipped source line and a caret under the finding. |
 | 0.7.31 | A sample GitHub workflow uploads a SARIF report to code scanning. |
+| 0.7.32 | `bidilint explain <rule>` prints a rule's severity, baseline eligibility, and description. |
 
 ## Roadmap
 

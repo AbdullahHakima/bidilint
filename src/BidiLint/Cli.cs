@@ -40,6 +40,7 @@ public static class Cli
 
         try
         {
+            if (options.Explain) return Explain(options, stdout, stderr);
             if (options.Init) return Init(options, cwd, stdout, stderr);
             if (options.Watch)
                 return Watch(args, options, cwd, stdout, stderr, workingDirectory, environment);
@@ -243,6 +244,50 @@ public static class Cli
         return false;
     }
 
+    private static int Explain(CliOptions options, TextWriter stdout, TextWriter stderr)
+    {
+        if (options.ExplainRule is null)
+        {
+            stdout.WriteLine("bidilint explain <rule>");
+            stdout.WriteLine();
+            foreach (var rule in RuleCatalog.All.OrderBy(rule => rule.Code, StringComparer.Ordinal))
+            {
+                stdout.WriteLine(
+                    $"{rule.Code}  {SeverityName(rule.DefaultSeverity)}  {rule.Title}");
+            }
+
+            return ExitCodes.Ok;
+        }
+
+        if (!RuleCatalog.TryGet(options.ExplainRule, out var metadata))
+        {
+            var suggestion = SuggestionHelper.Closest(
+                options.ExplainRule,
+                RuleCatalog.All.Select(rule => rule.Code));
+            stderr.WriteLine(suggestion is null
+                ? $"error: unknown rule {options.ExplainRule}."
+                : $"error: unknown rule {options.ExplainRule}. Did you mean {suggestion}?");
+            return ExitCodes.Usage;
+        }
+
+        stdout.WriteLine(metadata.Code);
+        stdout.WriteLine(metadata.Title);
+        stdout.WriteLine(
+            $"{SeverityName(metadata.DefaultSeverity)} · {metadata.Category} · since {metadata.SinceVersion}");
+        stdout.WriteLine(
+            $"fixable: {(metadata.Fixable ? "yes" : "no")} · baseline: {(metadata.BaselineAllowed ? "yes" : "no")}");
+        stdout.WriteLine();
+        stdout.WriteLine(metadata.Description);
+        return ExitCodes.Ok;
+    }
+
+    private static string SeverityName(DiagnosticSeverity severity) => severity switch
+    {
+        DiagnosticSeverity.Error => "error",
+        DiagnosticSeverity.Warning => "warning",
+        _ => "info",
+    };
+
     private static int Watch(
         string[] args,
         CliOptions options,
@@ -415,6 +460,7 @@ public static class Cli
         writer.WriteLine();
         writer.WriteLine("Usage: bidilint <path> [<path>...] [options]");
         writer.WriteLine("       bidilint --init [--config <file>]");
+        writer.WriteLine("       bidilint explain [<rule>]");
         writer.WriteLine();
         writer.WriteLine("  <path>              Folder or file to lint. May be repeated.");
         writer.WriteLine("  --base <culture>    Base culture other cultures are compared against (default: en).");
