@@ -443,7 +443,7 @@ internal static class ConfigLoader
 
             var extension = Path.GetExtension(relativePath);
             if (!IsSupportedExplicitExtension(extension))
-                errors.Add($"{path}.path must use .json, .resx, .xml, .xlf, .xliff, .xcstrings, .yml, .yaml, .strings, .po, .pot, or .arb.");
+                errors.Add($"{path}.path must use .json, .resx, .xml, .xlf, .xliff, .xcstrings, .yml, .yaml, .strings, .po, .pot, .arb, or .properties.");
 
             if (string.IsNullOrWhiteSpace(resourceSet))
                 errors.Add($"{path}.resourceSet must not be empty.");
@@ -1319,7 +1319,8 @@ internal static class ConfigLoader
         extension.Equals(".xliff", StringComparison.OrdinalIgnoreCase) ||
         extension.Equals(".xcstrings", StringComparison.OrdinalIgnoreCase) ||
         extension.Equals(".yml", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".yaml", StringComparison.OrdinalIgnoreCase);
+        extension.Equals(".yaml", StringComparison.OrdinalIgnoreCase) ||
+        extension.Equals(".properties", StringComparison.OrdinalIgnoreCase);
 
     private static StringComparer PathComparer =>
         OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;

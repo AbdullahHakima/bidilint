@@ -298,6 +298,7 @@ compared against its own base.
 | **XLIFF 1.2 / 2.0** | `messages.xlf`, `messages.xliff`, `app.ar.xlf`. `source-language`/`srcLang` and `target-language`/`trgLang` become the two cultures in one resource set. `trans-unit` or `unit` ids are the keys; groups are dotted prefixes. A missing `<target>` is a missing key. Inline `<x id="count"/>` becomes `{count}`. |
 | **Apple .xcstrings** | `Localizable.xcstrings`. Each `localizations` entry is a culture in one resource set. `stringUnit.value` is the string. Plural `variations` become `key[one]`, `key[other]` and are paired as a plural group. |
 | **YAML** | `en.yml`, `ar.yaml`, `locales/en/app.yaml`. Nested maps flatten to dotted keys. Plain, single-quoted, and double-quoted scalars are read. Multiline scalars, lists, flow collections, anchors, and tabs are a `MalformedFile` instead of a guess. |
+| **Java .properties** | `messages.properties` is the base culture. `messages_ar.properties` and `messages_ar_EG.properties` are suffixed bundles in the same resource set. `#` comments and `\` continuations are read. `\u` escapes are decoded. The file is UTF-8. |
 
 A resource set is the relative path with the culture segment removed:
 `locales/en/translation.json` and `locales/ar/translation.json` both belong to
@@ -487,7 +488,7 @@ samples/storefront/ar.json:1:360  warning  UnisolatedLatin  skills.stack
                    ^^
   logical: "C#"; paragraph level 1 (RTL), run levels 2 (LTR), 1 (RTL)
 
-BidiLint 0.7.32: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
+BidiLint 0.7.33: 2 file(s), base en, 18 entries — 4 error(s), 5 warning(s) in 72 ms.
 ```
 
 Elapsed time varies between runs.
@@ -670,6 +671,7 @@ that landed after 0.7.2. Baseline files, gettext `.po`, and Android
 | 0.7.30 | Text output shows a clipped source line and a caret under the finding. |
 | 0.7.31 | A sample GitHub workflow uploads a SARIF report to code scanning. |
 | 0.7.32 | `bidilint explain <rule>` prints a rule's severity, baseline eligibility, and description. |
+| 0.7.33 | Java `.properties` bundles: `messages.properties` is the base, and `messages_ar.properties` is a suffixed culture. |
 
 ## Roadmap
 

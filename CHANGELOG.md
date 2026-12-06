@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.33] - 2026-12-06
+
+### Added
+
+- Java `.properties` resource bundles. `messages.properties` belongs to the
+  base culture. `messages_ar.properties` and `messages_ar_EG.properties` are
+  the same resource set in another culture.
+- `#` and `!` comments are ignored. A trailing `\` continues a line. `\u`
+  escapes are decoded. A bad `\u` escape is `MalformedFile`. The first value
+  wins when a key is repeated.
+- Files are read as UTF-8.
+
+### Changed
+
+- No bidi rule behavior changed.
+
+### Tests
+
+- Full suite: **601 tests pass**.
+
 ## [0.7.32] - 2026-12-06
 
 ### Added

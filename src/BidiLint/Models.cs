@@ -11,6 +11,7 @@ public enum LocaleFormat
     Xliff,
     Xcstrings,
     Yaml,
+    Properties,
 }
 
 // One parsed file. Entries keep their source span so diagnostics can point at
