@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.31] - 2026-12-06
+
+### Added
+
+- `docs/ci/github-sarif.yml` is a sample workflow that writes a SARIF report,
+  uploads it with `github/codeql-action/upload-sarif`, and then exits with
+  the lint status. Copy it to `.github/workflows/` in the repository you want
+  to scan. It is not a workflow of this repository.
+
+### Changed
+
+- No rule behavior changed.
+
+### Tests
+
+- Full suite: **595 tests pass**.
+
 ## [0.7.30] - 2026-12-06
 
 ### Added

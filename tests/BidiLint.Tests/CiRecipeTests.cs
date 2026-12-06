@@ -62,4 +62,22 @@ public class CiRecipeTests
         Assert.Contains("--format msbuild", text, StringComparison.Ordinal);
         Assert.Contains("--fail-on error", text, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void GitHubSarifRecipe_UploadsTheReport()
+    {
+        var text = File.ReadAllText(Path.Combine(
+            TestPaths.RepositoryRoot,
+            "docs",
+            "ci",
+            "github-sarif.yml"));
+
+        Assert.Contains("security-events: write", text, StringComparison.Ordinal);
+        Assert.Contains("dotnet tool install --global BidiLint", text, StringComparison.Ordinal);
+        Assert.Contains("--format sarif", text, StringComparison.Ordinal);
+        Assert.Contains("--fail-on error", text, StringComparison.Ordinal);
+        Assert.Contains("--output bidilint.sarif", text, StringComparison.Ordinal);
+        Assert.Contains("github/codeql-action/upload-sarif@v4", text, StringComparison.Ordinal);
+        Assert.Contains("if: always()", text, StringComparison.Ordinal);
+    }
 }

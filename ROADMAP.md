@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.30** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
+> Current release: **0.7.31** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
 
 ---
 
@@ -92,6 +92,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` stay on right-to-left cultures. A cross-format test locks rule ids and severities |
 | 0.7.29 | A closed stdout, as in `bidilint . \| head`, exits 0 instead of an internal error |
 | 0.7.30 | Text output shows a clipped source line and a caret under the finding. Long lines keep a window around the span |
+| 0.7.31 | `docs/ci/github-sarif.yml` uploads a SARIF report to GitHub code scanning and then exits with the lint status |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -545,8 +546,8 @@ independently configurable. Flattened plural-group parity was completed in
 - [x] Broken-pipe handling so `bidilint ... | head` exits cleanly (0.7.29).
 - [x] GitHub Action and pre-commit hook (0.7.15). GitLab CI and Azure
       Pipelines recipes are in `docs/ci` (0.7.22).
-- [ ] Add a sample SARIF upload workflow to the repository and validate it in
-      CI.
+- [x] Add a sample SARIF upload workflow to the repository and validate it in
+      CI (0.7.31). It lives in `docs/ci` so it does not run against this repo.
 
 **Exit criteria:** a finding is clickable in GitHub code scanning; JSON is
 schema-versioned and documented; text output alone is enough to fix a defect.
