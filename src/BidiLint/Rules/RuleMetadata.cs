@@ -317,7 +317,7 @@ internal static class RuleCatalog
             SinceVersion: "0.7.24",
             BaselineAllowed: true,
             AllowsTerms: false,
-            "An ASCII comma, question mark, or semicolon sits next to Arabic letters. Use the Arabic comma (U+060C), question mark (U+061F), or semicolon (U+061B). Commas between digits, and punctuation inside a URL or a placeholder, are ignored."),
+            "An ASCII comma, question mark, or semicolon sits next to Arabic letters in a right-to-left culture. Use the Arabic comma (U+060C), question mark (U+061F), or semicolon (U+061B). Commas between digits, punctuation inside a URL or a placeholder, and the same marks in an English file are ignored."),
         new(
             DiagnosticCodes.StrayDiacritic,
             "Stray Arabic diacritic",
@@ -327,7 +327,7 @@ internal static class RuleCatalog
             SinceVersion: "0.7.25",
             BaselineAllowed: true,
             AllowsTerms: false,
-            "An Arabic diacritic (U+064B through U+065F, or the superscript alef U+0670) does not follow an Arabic letter. Shadda plus another haraka on the same letter is normal. Tatweel stays on Tatweel."),
+            "An Arabic diacritic (U+064B through U+065F, or the superscript alef U+0670) in a right-to-left culture does not follow an Arabic letter. Shadda plus another haraka on the same letter is normal. An English note that shows a haraka is ignored. Tatweel stays on Tatweel."),
         new(
             DiagnosticCodes.UnbalancedIsolates,
             "Unbalanced isolates",

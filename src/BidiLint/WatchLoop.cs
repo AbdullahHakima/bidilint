@@ -105,7 +105,21 @@ internal sealed class FileChangeWaiter : IChangeWaiter, IDisposable
         {
             if (_disposed) return;
             _debounce?.Dispose();
-            _debounce = new Timer(_ => _changed.Set(), null, Debounce, Timeout.InfiniteTimeSpan);
+            _debounce = new Timer(
+                _ =>
+                {
+                    try
+                    {
+                        _changed.Set();
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        // The waiter was disposed while the debounce was in flight.
+                    }
+                },
+                null,
+                Debounce,
+                Timeout.InfiniteTimeSpan);
         }
     }
 

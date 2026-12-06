@@ -39,6 +39,20 @@ public class StrayDiacriticTests
     }
 
     [Fact]
+    public void EnglishNote_CanShowAHaraka()
+    {
+        using var workspace = new TestWorkspace();
+        workspace.Write("en.json", """{ "note": "A fatha looks like \u064E." }""");
+        workspace.Write("ar.json", """{ "note": "ملاحظة" }""");
+
+        var result = workspace.Lint();
+
+        Assert.DoesNotContain(
+            result.Diagnostics,
+            diagnostic => diagnostic.Code == DiagnosticCodes.StrayDiacritic);
+    }
+
+    [Fact]
     public void StrayDiacritic_CanBeTurnedOff()
     {
         using var workspace = new TestWorkspace();

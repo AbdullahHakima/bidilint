@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.7.28] - 2026-12-06
+
+### Fixed
+
+- `ArabicPunctuation` and `StrayDiacritic` run only for right-to-left cultures.
+  An English file can quote `مرحبا,` or show a fatha without a finding.
+- The watcher's debounce timer no longer throws if the watcher is disposed
+  while the timer is in flight.
+
+### Added
+
+- A test renders one error, one warning, and one info through JSON, GitHub,
+  SARIF, MSBuild, LSP, and JUnit and checks that the rule id and severity
+  stay aligned. SARIF info is `note`, GitHub info is `notice`, LSP uses 1/2/3,
+  and JUnit records info as skipped.
+
+### Changed
+
+- No other rule behavior changed.
+
+### Tests
+
+- Full suite: **592 tests pass**.
+
 ## [0.7.27] - 2026-12-03
 
 ### Added
