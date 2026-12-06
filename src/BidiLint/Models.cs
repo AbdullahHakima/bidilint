@@ -12,6 +12,7 @@ public enum LocaleFormat
     Xcstrings,
     Yaml,
     Properties,
+    QtTs,
 }
 
 // One parsed file. Entries keep their source span so diagnostics can point at

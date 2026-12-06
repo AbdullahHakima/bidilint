@@ -283,6 +283,7 @@ public static class Reporter
         LocaleFormat.Xcstrings => "xcstrings",
         LocaleFormat.Yaml => "yaml",
         LocaleFormat.Properties => "properties",
+        LocaleFormat.QtTs => "qt-ts",
         _ => "unknown",
     };
 
