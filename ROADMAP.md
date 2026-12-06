@@ -2,7 +2,7 @@
 
 > **From a working prototype to a production localization linter teams keep in CI.**
 >
-> Current release: **0.7.28** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
+> Current release: **0.7.29** (2026-12-06) · Target: **1.0.0** · Last reviewed: 2026-12-06
 
 ---
 
@@ -90,6 +90,7 @@ Production is not "more rules". It means all of the following are true:
 | 0.7.26 | `--watch` lints immediately and again after a debounced file change. Ctrl+C stops. The `--output` file is not a trigger |
 | 0.7.27 | `--format lsp` prints one `textDocument/publishDiagnostics` notification per file, with zero-based ranges, so an editor can publish findings without a full language server |
 | 0.7.28 | `ArabicPunctuation` and `StrayDiacritic` stay on right-to-left cultures. A cross-format test locks rule ids and severities |
+| 0.7.29 | A closed stdout, as in `bidilint . \| head`, exits 0 instead of an internal error |
 
 Verified on 2026-10-27: `dotnet build`, `dotnet test`, and `dotnet format
 --verify-no-changes` succeed; **447 tests pass**; the storefront sample reports
@@ -540,7 +541,7 @@ independently configurable. Flattened plural-group parity was completed in
 - [x] MSBuild and JUnit formatters (0.7.13). `--output <path|->` writes the report to a file or keeps stdout (0.7.21).
 - [ ] Color only on a TTY; honor `NO_COLOR` and `--no-color`; never rely on
       color to convey severity.
-- [ ] Broken-pipe handling so `bidilint ... | head` exits cleanly.
+- [x] Broken-pipe handling so `bidilint ... | head` exits cleanly (0.7.29).
 - [x] GitHub Action and pre-commit hook (0.7.15). GitLab CI and Azure
       Pipelines recipes are in `docs/ci` (0.7.22).
 - [ ] Add a sample SARIF upload workflow to the repository and validate it in
